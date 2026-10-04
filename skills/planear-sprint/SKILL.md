@@ -1,0 +1,67 @@
+---
+name: planear-sprint
+description: Prepara la planeación de un sprint de Servia (sprints de una semana, lunes a sábado). Revisa qué quedó del sprint anterior, propone objetivo e historias según el plan del MVP y la capacidad, y crea el registro de sprint en GitHub. Úsala el lunes de planeación o cuando pidan "planea el sprint N" o "abre el registro del sprint".
+---
+
+# Planear un sprint
+
+## Documentos
+
+En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de código: `../Servia_Contexto/docs/`):
+
+- `mvp.md`: tabla *Plan de sprints* (fechas, objetivo, historias, puntos) y puntos de cada historia.
+- `equipo-y-forma-de-trabajo.md`: ceremonias y convenciones.
+
+## Pasos
+
+1. **Ubica el sprint.** Si no te dicen el número, calcúlalo con la fecha de hoy y la tabla de `mvp.md`. Sprint 0 = 05/10/2026, cada sprint dura de lunes a sábado.
+2. **Revisa el sprint anterior:**
+   ```bash
+   gh issue list -R akirasoftutl/Servia_Contexto --label "tipo: sprint" --state all --json number,title,state --limit 20
+   gh issue list -R akirasoftutl/Servia_Contexto --label "tipo: historia" --state open --json number,title --limit 100
+   ```
+   Si quedaron historias del sprint anterior sin terminar, van primero en la propuesta.
+3. **Propón el compromiso:**
+   - Las historias planeadas para este sprint en `mvp.md`, más las pendientes del anterior.
+   - Capacidad de referencia: **13 a 15 puntos por semana** para el equipo. Si la suma pasa de 15, propone qué mover al siguiente sprint, respetando dependencias: sin cuentas no hay perfil; sin servicios y horario no hay disponibilidad; sin reservas no hay gestión ni avisos.
+   - Un objetivo de una frase, como en la tabla.
+4. **Muestra la propuesta y espera la confirmación** del PO o del Scrum Master.
+5. **Crea el registro** con las secciones de la plantilla *Registro de sprint*:
+   ```
+   ### Objetivo del sprint
+   …
+
+   ### Historias comprometidas
+   - akirasoftutl/Servia_Contexto#12 MVP-06 Registrar y editar el perfil del negocio (5 pts)
+
+   ### Impedimentos
+   -
+
+   ### Revisión (al final del sprint)
+   Terminado:
+   -
+
+   No terminado (regresa al backlog):
+   -
+
+   Comentarios del Product Owner:
+   -
+
+   ### Retrospectiva (al final del sprint)
+   Qué funcionó bien:
+   -
+
+   Qué mejorar:
+   -
+
+   Acciones para el siguiente sprint:
+   - [ ]
+   ```
+   ```bash
+   gh issue create -R akirasoftutl/Servia_Contexto --title "[Sprint] Sprint N (dd/mm - dd/mm)" --label "tipo: sprint" --body-file <archivo>
+   ```
+6. **Recuérdale al equipo** que en el tablero las historias comprometidas se pasan a *Ready* y se les asigna la *Iteration* del sprint, y que las que no tengan tareas se desglosan con la skill `desglosar-historia`.
+
+## Cierre del sprint (sábado)
+
+Si piden cerrar el sprint, llena *Revisión* y *Retrospectiva* en el registro con lo que diga el equipo (`gh issue edit` o un comentario), y si cambió el plan, ajusta la tabla *Plan de sprints* de `mvp.md` con la skill `actualizar-contexto`.

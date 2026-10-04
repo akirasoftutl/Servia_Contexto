@@ -1,0 +1,14 @@
+{
+  "name": "servia",
+  "description": "Marketplace del equipo AkiraSoft UTL con el plugin de contexto y skills de Servia.",
+  "owner": {
+    "name": "AkiraSoft UTL"
+  },
+  "plugins": [
+    {
+      "name": "servia",
+      "source": "./",
+      "description": "Contexto y skills del equipo AkiraSoft para el proyecto Servia."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "servia",
+  "version": "0.1.0",
+  "description": "Contexto y skills del equipo AkiraSoft para el proyecto Servia: historias a issues, desglose en tareas, planeación de sprints, revisión de reglas de negocio y de pull requests.",
+  "author": {
+    "name": "AkiraSoft UTL"
+  },
+  "repository": "https://github.com/akirasoftutl/Servia_Contexto"
+}

@@ -1,0 +1,35 @@
+# Registro de decisiones
+
+Decisiones del Product Owner que no se deducen del código. Antes de proponer algo que contradiga una de estas, pregunten al PO. Cuando se tome una decisión nueva, agréguenla al final con su fecha (skill `actualizar-contexto`).
+
+## Producto y reglas (2026-10-04)
+
+| # | Decisión | Estado | Reglas |
+|---|---|---|---|
+| D1 | Toda reserva nueva empieza en **Pendiente** y el negocio la acepta o la rechaza. No hay confirmación automática en el MVP. | Aprobada | RN-43, RN-55, RN-56 |
+| D2 | Una reserva **Pendiente ya ocupa el horario**. Se libera si pasa a Rechazada, Rechazada por vencimiento o Cancelada. | Aprobada | RN-41, RN-61 |
+| D3 | El negocio tiene **una sola agenda** y atiende **una reserva a la vez**. Una reserva ocupa de su hora de inicio a inicio + duración del servicio. Nada de horarios por servicio. | Aprobada | RN-26, RN-30 |
+| D4 | El cliente **retira una Pendiente** en cualquier momento antes de la cita y **cancela una Confirmada hasta 24 horas antes**. El negocio solo cancela Confirmadas, antes de la cita y con motivo; las Pendientes las rechaza. | Aprobada (el PO fijó las 24 h) | RN-49, RN-50 |
+| D5 | Una solicitud vence a las **2 horas o a la hora de inicio de la cita, lo que pase primero**. | Aprobada | RN-57, RN-58 |
+| D6 | Un servicio **solo se elimina si nunca tuvo reservas**; si tuvo, se desactiva. | Se mantiene | RN-23, RN-24 |
+| D7 | La **categoría es del negocio** y se elige de un **catálogo en la base de datos**. | **Pendiente:** elegir el sector y sus categorías | RN-10 |
+| D8 | La ubicación es la **dirección en texto**. Sin mapa en el MVP. | Se mantiene | RN-10 |
+| D9 | Avisos **dentro de la app** y **push** con Firebase Cloud Messaging. Sin correos en el MVP, salvo recuperar la contraseña. | Se mantiene | RN-60 |
+| D10 | El correo es único y **una cuenta es cliente o negocio, nunca los dos**. | Aprobada | RN-02, RN-09 |
+| D11 | **Flutter es la app del cliente** y la **PWA es el panel del negocio**. | Aprobada | — |
+
+## Técnicas y de equipo (2026-10-04)
+
+| # | Decisión |
+|---|---|
+| T1 | Backend en **NestJS** (TypeScript). |
+| T2 | **Firebase**: Authentication para el login, Firestore como base de datos y Cloud Messaging para push. |
+| T3 | **Solo el backend escribe en Firestore.** Las apps leen y escriben a través de la API. Así las reglas de negocio viven en un solo lugar. |
+| T4 | Sprints de **una semana, de lunes a sábado**. Sprint 0 del 05/10 al 10/10/2026; el cuatrimestre termina a finales de noviembre. |
+| T5 | El MVP son las **29 historias** de `mvp.md`. Lo que queda fuera regresa al backlog si sobra tiempo. |
+| T6 | Repos: `Servia_BE` (API), `Servia_UI` (PWA del negocio), `Servia_Movil` (Flutter del cliente) y `Servia_Contexto` (este repo: documentación, épicas e historias, contexto para agentes). |
+
+## Pendientes
+
+- Elegir al **Scrum Master**.
+- Elegir el **sector** y su **catálogo de categorías** (D7). Hace falta antes de MVP-06, en el Sprint 1.
