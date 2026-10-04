@@ -14,15 +14,15 @@
 
 ## Repos
 
-| Repo | Qué tiene | Dónde se crean las issues |
+| Repo | Qué tiene | Qué issues van aquí |
 |---|---|---|
-| `Servia_Contexto` | Documentación, épicas e historias, contexto y skills para agentes | **Épicas e historias de usuario** |
-| `Servia_BE` | API en NestJS | Tareas de backend, bugs |
-| `Servia_UI` | PWA del negocio (React + Vite) | Tareas del panel web, bugs |
-| `Servia_Movil` | App del cliente (Flutter) | Tareas de la app móvil, bugs |
-| `.github` | Plantillas, etiquetas, workflows y la guía de Scrum de la organización | — |
+| `Servia_Contexto` | Documentación, contexto y skills para agentes. Lo usa sobre todo el PO. | Épicas, registros de sprint y tareas del PO |
+| `Servia_BE` | API en NestJS | Historias (parte de la API), tareas técnicas y errores de la API |
+| `Servia_UI` | Panel del negocio (PWA con React + Vite) | Historias (parte del panel), QA del negocio, tareas y errores del panel |
+| `Servia_Movil` | App del cliente (Flutter) | Historias (parte de la app), QA del cliente, tareas y errores de la app |
+| `.github` | Plantillas, etiquetas, workflows y la guía de Scrum de la organización | Cambios a la configuración de la organización |
 
-Una historia vive en `Servia_Contexto` y sus tareas son **sub-issues** en el repo donde se programan. Todo llega solo al [tablero](https://github.com/orgs/akirasoftutl/projects/1).
+**Una issue = una rama = un PR, en el repo donde se programa.** Una historia del MVP que toca la API y una app se divide en una issue por repo (por ejemplo, MVP-01 es `Servia_BE#21` para la API y `Servia_Movil#4` para la app), más una issue de QA en el repo de la app. Todas son **sub-issues de su épica** en `Servia_Contexto`, y la épica se cierra sola cuando todas están cerradas. Todo llega solo al [tablero](https://github.com/orgs/akirasoftutl/projects/1).
 
 ## Sprints
 
@@ -50,9 +50,9 @@ Sprints de **una semana, de lunes a sábado**. Plan completo en [`mvp.md`](mvp.m
 
 Las reglas completas están en el repo `.github` ([SCRUM.md](https://github.com/akirasoftutl/.github/blob/main/SCRUM.md) y [CONTRIBUTING.md](https://github.com/akirasoftutl/.github/blob/main/CONTRIBUTING.md)). Resumen:
 
-- **Issues:** siempre con plantilla (Historia, Tarea, Bug, QA, Épica o Sprint). Títulos: `[Historia] MVP-06 Registrar y editar el perfil del negocio`, `[Tarea] MVP-06 Endpoint para guardar el perfil`.
+- **Issues:** siempre con plantilla (Historia, Tarea, Bug, QA, Épica o Sprint). Títulos: `[Historia] MVP-06 Registrar y editar el perfil del negocio (API)`, `[Historia] MVP-06 … (panel del negocio)`, `[QA] MVP-06 …`. El cuerpo sigue `plantillas/issue.md`: qué hay que hacer, qué incluye, criterios, cómo probarlo, relacionado y la rama con los comandos plegados.
 - **Etiquetas:** `tipo: ...` la pone la plantilla; `área: ...` indica la parte del sistema; `bloqueado` si no puede avanzar. Estado, prioridad y puntos van en el tablero, no en etiquetas.
-- **Ramas:** `tipo/numero-descripcion-corta`, con el número de la issue de la tarea. Ejemplo: `feature/12-registro-cliente`. El paso a paso (fetch, crear la rama, commits, PR) está en [`flujo-de-trabajo-git.md`](flujo-de-trabajo-git.md), y cada tarea lo trae ya lleno en su sección *Cómo trabajar esta issue*.
+- **Ramas:** una por issue, `tipo/numero-descripcion-corta`, con el número de la issue en su repo. Ejemplo: `feature/21-registro-cliente`. Cada issue trae su rama en la sección *Rama*, con los comandos plegados; el paso a paso completo está en [`flujo-de-trabajo-git.md`](flujo-de-trabajo-git.md).
 - **Commits:** en español, en presente, con prefijo: `feat:`, `fix:`, `chore:`, `docs:`, `test:`.
 - **Ramas fijas:** en los repos de código, `main` (entregable, se actualiza al cierre de cada sprint) y `dev` (integración y QA, rama por defecto). En `Servia_Contexto` solo `main`.
 - **Pull requests:** hacia `dev` en los repos de código (hacia `main` en `Servia_Contexto`), uno por issue, con `Closes #numero` y revisión de al menos otra persona. Al cierre del sprint se abre un PR `dev` → `main` por repo.

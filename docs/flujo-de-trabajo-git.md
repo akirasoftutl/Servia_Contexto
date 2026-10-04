@@ -1,6 +1,6 @@
 # Flujo de trabajo con Git
 
-Cómo se trabaja una issue de principio a fin. Cada issue de **Tarea** o de **Reporte de error** trae al final una sección *Cómo trabajar esta issue* con estos mismos pasos ya llenos con su repo, su número y el nombre de su rama.
+Cómo se trabaja una issue de principio a fin. Cada issue de **Historia**, **Tarea** o **Reporte de error** trae al final una sección *Rama* con el nombre de su rama y, plegados en *Ver comandos*, estos mismos pasos ya llenos con su número.
 
 ## Ramas
 
@@ -30,7 +30,7 @@ gitGraph
 |---|---|---|
 | `main` | Lo **entregable**: lo que ya pasó QA y aceptó el Product Owner. Se actualiza al cierre de cada sprint. | Nadie directo. Solo con el PR `dev` → `main`. |
 | `dev` | **Integración y QA.** Aquí se fusiona cada `feature/*` y `fix/*` terminado para que QA lo pruebe. Es la **rama por defecto**. | Nadie directo. Solo con PR desde una rama de issue. |
-| `feature/<num>-<descripcion>` | Una por cada **tarea**. Sale de `dev` y regresa a `dev`. | Quien tiene asignada la issue. |
+| `feature/<num>-<descripcion>` | Una por cada **historia o tarea** de ese repo. Sale de `dev` y regresa a `dev`. | Quien tiene asignada la issue. |
 | `fix/<num>-<descripcion>` | Una por cada **reporte de error**. Sale de `dev` y regresa a `dev`. | Quien tiene asignada la issue. |
 | `chore/…` y `docs/…` | Configuración o documentación de un repo de código. Igual que `feature`. | Quien tiene asignada la issue. |
 
@@ -49,17 +49,17 @@ tipo/numero-descripcion-corta
 
 | Tipo | Cuándo | Ejemplo |
 |---|---|---|
-| `feature` | Tarea de una historia (funcionalidad nueva) | `feature/12-endpoint-perfil-negocio` |
+| `feature` | Historia o tarea con funcionalidad nueva | `feature/21-registro-cliente` |
 | `fix` | Reporte de error | `fix/31-login-acepta-cuenta-negocio` |
 | `chore` | Configuración, dependencias, proyecto base | `chore/3-proyecto-base-nestjs` |
 | `docs` | Solo documentación | `docs/7-decision-sector` |
 
 - `numero` es el **número de la issue en el repo donde está la rama**, no el de la historia.
-- La descripción sale del título de la issue: de 3 a 5 palabras, en minúsculas, separadas con guiones, **sin acentos ni ñ** (`configuracion`, `contrasena`) y sin la etiqueta `[Tarea]` ni el `MVP-xx`.
+- La descripción sale del título de la issue: de 3 a 5 palabras, en minúsculas, separadas con guiones, **sin acentos ni ñ** (`configuracion`, `contrasena`) y sin `[Historia]`, `[Tarea]`, el `MVP-xx` ni la parte entre paréntesis.
 
 ## Pasos para trabajar una issue
 
-Los ejemplos usan la tarea `#12` de `Servia_BE`. En tu issue vienen con tus datos. En `Servia_Contexto` cambia `dev` por `main`.
+Los ejemplos usan la issue `#12` de `Servia_BE`. En tu issue vienen con tus datos. En `Servia_Contexto` cambia `dev` por `main`.
 
 ### 1. Toma la issue
 
@@ -205,9 +205,9 @@ gh pr create -R akirasoftutl/Servia_BE --base main --head dev --title "chore: li
 
 | Issue | ¿Rama? |
 |---|---|
-| Tarea | Sí, `feature/…` o `chore/…`, desde `dev`, en el repo de la tarea. |
+| Historia de usuario | Sí, `feature/…`, desde `dev`, en el repo de la issue. Cada repo tiene su propia issue de la historia. |
+| Tarea | Sí, `feature/…`, `chore/…` o `docs/…`, desde `dev` (o `main` en `Servia_Contexto`). |
 | Reporte de error | Sí, `fix/…`, desde `dev`, en el repo donde está el error. |
-| Historia de usuario | No. Se trabaja con las ramas de sus tareas. |
 | Épica | No. |
-| Pruebas (QA) | No. Se prueba sobre `dev` o sobre la rama del PR; si algo falla se abre un Reporte de error, que sí lleva rama. |
+| Pruebas (QA) | No. Se prueba sobre `dev` cuando las issues de la historia ya se fusionaron; si algo falla se abre un Reporte de error, que sí lleva rama. |
 | Registro de sprint | No. |
