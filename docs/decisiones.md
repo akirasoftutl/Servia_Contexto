@@ -27,8 +27,9 @@ Decisiones del Product Owner que no se deducen del código. Antes de proponer al
 | T3 | **Solo el backend escribe en Firestore.** Las apps leen y escriben a través de la API. Así las reglas de negocio viven en un solo lugar. |
 | T4 | Sprints de **una semana, de lunes a sábado**. Sprint 0 del 05/10 al 10/10/2026; el cuatrimestre termina a finales de noviembre. |
 | T5 | El MVP son las **29 historias** de `mvp.md`. Lo que queda fuera regresa al backlog si sobra tiempo. |
-| T6 | Repos: `Servia_BE` (API), `Servia_UI` (PWA del negocio), `Servia_Movil` (Flutter del cliente) y `Servia_Contexto` (este repo: documentación, épicas e historias, contexto para agentes). |
+| T6 | Repos: `Servia_BE` (API), `Servia_UI` (PWA del negocio), `Servia_Movil` (Flutter del cliente) y `Servia_Contexto` (este repo: documentación, épicas, registros de sprint y contexto para agentes). |
 | T7 | Ramas en los repos de código: **`main`** (entregable), **`dev`** (integración y QA, **rama por defecto**) y una rama **`feature/`**, **`fix/`** o **`chore/`** por issue, que sale de `dev` y regresa a `dev` con un PR. Al cierre de cada sprint, `dev` pasa a `main` con un PR, solo con lo que pasó QA. `Servia_Contexto` usa solo `main`. |
+| T8 | **Las issues viven en el repo donde se programan:** una issue = una rama = un PR. Cada historia del MVP se divide en una issue por repo (API, app del cliente, panel del negocio) más una issue de QA en el repo de la app. Las épicas, los registros de sprint y las tareas del PO viven en `Servia_Contexto`. Las issues explican qué hay que hacer, qué incluye, criterios, cómo probarlo y de qué dependen, con los comandos de Git plegados (2026-10-04). |
 
 ## Pendientes
 

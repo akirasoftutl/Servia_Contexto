@@ -3,7 +3,7 @@
 Contexto del proyecto **Servia** para el equipo y sus agentes de IA. Aquí no hay código de la app. Aquí está:
 
 - la documentación viva del producto (`docs/`),
-- las **épicas e historias de usuario** como issues de GitHub,
+- las **épicas** y los **registros de sprint** como issues de GitHub (las historias viven en el repo donde se programan),
 - el contexto que leen los agentes (`AGENTS.md`, `CLAUDE.md`),
 - las **skills** del equipo (`skills/`), empaquetadas como plugin de Claude Code,
 - los documentos originales y corregidos (`fuentes/`).
@@ -25,7 +25,7 @@ Servia_Contexto/
 │   ├── flujo-de-trabajo-git.md    Paso a paso: fetch, rama, commits y PR
 │   └── historias-de-usuario.md    Backlog completo (212 historias)
 ├── skills/                        Skills del equipo (plugin "servia")
-├── plantillas/                    CLAUDE.md para los repos de código y la sección de rama de las issues
+├── plantillas/                    CLAUDE.md para los repos de código y el formato de las issues
 ├── fuentes/                       Word, Excel y PDF originales y corregidos
 └── .claude-plugin/                Manifiesto del plugin y del marketplace
 ```
@@ -68,8 +68,7 @@ Para recibir cambios: `/plugin marketplace update servia`.
 | Skill | Para qué |
 |---|---|
 | `contexto-servia` | Carga el contexto del proyecto en cualquier repo, aunque `Servia_Contexto` no esté clonado al lado. |
-| `historia-a-issue` | Crea la issue de una historia del MVP (y su épica si falta) con criterios, etiquetas y vínculo de sub-issue. |
-| `desglosar-historia` | Divide una historia en tareas por repo (API, PWA, Flutter) y una issue de QA, como sub-issues. Cada tarea trae los comandos para crear su rama, hacer commits y abrir su PR. |
+| `historia-a-issue` | Convierte una historia del MVP en una issue por repo donde se programa (API, app o panel), cada una con su rama, más su issue de QA, todas ligadas a su épica. |
 | `planear-sprint` | Prepara el registro de sprint con su objetivo, historias y capacidad. |
 | `verificar-reglas` | Revisa código, diseño o criterios contra las reglas de negocio y las decisiones. |
 | `revisar-pr` | Revisa un pull request contra los criterios de su issue, las reglas y las convenciones del equipo. |

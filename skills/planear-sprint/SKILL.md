@@ -18,7 +18,7 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
 2. **Revisa el sprint anterior:**
    ```bash
    gh issue list -R akirasoftutl/Servia_Contexto --label "tipo: sprint" --state all --json number,title,state --limit 20
-   gh issue list -R akirasoftutl/Servia_Contexto --label "tipo: historia" --state open --json number,title --limit 100
+   for r in Servia_BE Servia_UI Servia_Movil; do gh issue list -R akirasoftutl/$r --label "tipo: historia" --state open --json number,title --limit 100; done
    ```
    Si quedaron historias del sprint anterior sin terminar, van primero en la propuesta.
 3. **Propón el compromiso:**
@@ -32,7 +32,7 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    …
 
    ### Historias comprometidas
-   - akirasoftutl/Servia_Contexto#12 MVP-06 Registrar y editar el perfil del negocio (5 pts)
+   - MVP-06 Registrar y editar el perfil del negocio (5 pts): akirasoftutl/Servia_BE#24, akirasoftutl/Servia_UI#8, QA akirasoftutl/Servia_UI#11
 
    ### Impedimentos
    -
@@ -60,7 +60,7 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    ```bash
    gh issue create -R akirasoftutl/Servia_Contexto --title "[Sprint] Sprint N (dd/mm - dd/mm)" --label "tipo: sprint" --body-file <archivo>
    ```
-6. **Recuérdale al equipo** que en el tablero las historias comprometidas se pasan a *Ready* y se les asigna la *Iteration* del sprint, y que las que no tengan tareas se desglosan con la skill `desglosar-historia`. Cada tarea trae su sección *Cómo trabajar esta issue* con la rama y los comandos. El registro de sprint no lleva rama.
+6. **Crea las issues de las historias** que aún no existan con la skill `historia-a-issue` (una por repo más QA, ligadas a su épica). En el tablero se pasan a *Ready* y se les asigna la *Iteration* del sprint. El registro de sprint no lleva rama.
 
 ## Cierre del sprint (sábado)
 
