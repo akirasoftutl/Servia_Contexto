@@ -29,5 +29,8 @@ Desde esta skill, la raíz del repo es `../../`.
    ```
 3. **Edita** todos los archivos afectados. Conserva los IDs: no renumeres reglas ni historias. Una regla nueva toma el siguiente ID libre (después de RN-62). Una historia nueva del MVP toma el siguiente `MVP-xx`.
 4. **Revisa la coherencia:** los totales de puntos de `mvp.md` cuadran con la suma de las historias, las tablas de sprints coinciden entre archivos y ninguna decisión aparece como pendiente en un lado y aprobada en otro.
-5. **Haz el cambio en una rama y un PR** en `Servia_Contexto` (`docs/<numero>-<descripcion>`, commit `docs: …`), describiendo qué cambió y por qué. No subas nada sin la confirmación del usuario.
+5. **Haz el cambio con su issue, su rama y su PR** en `Servia_Contexto`. No subas nada sin la confirmación del usuario.
+   1. Crea una issue de tipo *Tarea*, área *Documentación*: título `[Tarea] Documentar <el cambio>`, etiquetas `tipo: tarea` y `área: documentación`.
+   2. Agrégale la sección de `../../plantillas/seccion-rama.md` llena con `{{REPO}}` = `Servia_Contexto`, su número y la rama `docs/<numero>-<descripcion>` (`gh issue edit <num> --body-file …`).
+   3. Sigue esos mismos pasos: actualiza `main` con `git fetch` y `git pull --ff-only`, crea la rama con `gh issue develop <num> --name docs/<num>-<descripcion> --base main --checkout`, haz commits `docs: …` y abre el PR con `Closes #<num>`, explicando qué cambió y por qué.
 6. Los archivos de `fuentes/` (Word, Excel y PDF) **no se editan** desde aquí. Si el PO quiere que reflejen el cambio, avísale que hay que regenerarlos.

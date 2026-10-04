@@ -12,6 +12,8 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
 - `mvp.md`: la historia, sus criterios y su **App** (en las notas).
 - `arquitectura.md`: piezas, reglas técnicas y modelo de datos.
 - `reglas-de-negocio.md`: las reglas que la API debe hacer cumplir.
+- `flujo-de-trabajo-git.md`: cómo se nombran las ramas y cómo se trabaja una issue.
+- Plantilla de la sección de rama: `../../plantillas/seccion-rama.md`.
 
 ## Cómo dividir
 
@@ -47,18 +49,41 @@ Backend
 
 ### Se considera terminada cuando
 - [ ] …
+
+### Cómo trabajar esta issue
+<la sección de ../../plantillas/seccion-rama.md, llena con el repo, número y rama de esta tarea>
 ```
 
-La issue de QA usa la plantilla *Pruebas (QA)*: título `[QA] MVP-06 …`, sección *Qué se prueba* con la referencia a la historia y *Casos de prueba* con un caso por criterio.
+**Cada tarea lleva la sección *Cómo trabajar esta issue*** con los comandos ya llenos, para que quien la tome solo copie y pegue:
+
+- `{{REPO}}`: el repo de la tarea (`Servia_BE`, `Servia_UI` o `Servia_Movil`).
+- `{{NUM}}`: el número de la tarea en ese repo.
+- `{{RAMA}}`: `feature/<num>-<descripcion>` para tareas de funcionalidad o `chore/<num>-<descripcion>` para configuración. La descripción sale del título: de 3 a 5 palabras, minúsculas, con guiones, sin acentos ni ñ y sin `[Tarea]` ni `MVP-xx`. Ejemplo: `[Tarea] MVP-06 Endpoint para guardar el perfil del negocio` en la issue 12 → `feature/12-endpoint-guardar-perfil-negocio`.
+- `{{COMMIT_EJEMPLO}}` y `{{TITULO_PR}}`: un mensaje realista para esta tarea, por ejemplo `feat: agregar endpoint para guardar el perfil del negocio`.
+- `{{ARCHIVOS}}`: las carpetas que probablemente toque (por ejemplo `src/negocios/` en NestJS, `src/pages/perfil/` en React o `lib/features/reservas/` en Flutter). Si no se sabe todavía, deja `<archivos>`.
+
+Como el número se conoce hasta que la issue existe, primero se crea la tarea y después se le agrega la sección (paso 4).
+
+La issue de QA usa la plantilla *Pruebas (QA)*: título `[QA] MVP-06 …`, sección *Qué se prueba* con la referencia a la historia y *Casos de prueba* con un caso por criterio. **No lleva rama:** se prueba sobre la rama del PR o sobre `main`. Termina su cuerpo con esta nota:
+
+```
+### Rama
+Esta issue no lleva rama. Para probar un PR antes de fusionarlo: `gh pr checkout <numero-del-pr> -R akirasoftutl/<repo>`. Si algo falla, abre un Reporte de error en ese repo; su rama será `fix/<numero>-<descripcion>`.
+```
 
 ## Pasos
 
 1. Lee la historia (de `mvp.md` o de su issue) y propón el desglose como tabla: repo, título y qué criterios cubre.
 2. **Espera la confirmación del usuario.**
-3. Crea cada tarea con `gh issue create -R akirasoftutl/<repo> --label "tipo: tarea" --label "<área>" --body-file <archivo>`. La de QA lleva `--label "tipo: qa"`.
-4. Vincúlalas como sub-issues de la historia (las sub-issues pueden estar en otros repos):
+3. Crea cada tarea con `gh issue create -R akirasoftutl/<repo> --label "tipo: tarea" --label "<área>" --body-file <archivo>`. La de QA lleva `--label "tipo: qa"`. Guarda el número que devuelve cada una.
+4. **Agrega la sección de rama a cada tarea.** Llena `../../plantillas/seccion-rama.md` con el número real, agrégala al final del cuerpo y actualiza la issue:
+   ```bash
+   gh issue edit <num_tarea> -R akirasoftutl/<repo> --body-file <archivo-con-la-seccion>
+   ```
+   Revisa que el nombre de la rama de cada tarea sea distinto y empiece con su propio número.
+5. Vincúlalas como sub-issues de la historia (las sub-issues pueden estar en otros repos):
    ```bash
    HIJA_ID=$(gh api repos/akirasoftutl/<repo>/issues/<num_tarea> --jq .id)
    gh api -X POST repos/akirasoftutl/Servia_Contexto/issues/<num_historia>/sub_issues -F sub_issue_id=$HIJA_ID
    ```
-5. Reporta los enlaces y la tabla *criterio → tarea*.
+6. Reporta los enlaces, la rama de cada tarea y la tabla *criterio → tarea*.

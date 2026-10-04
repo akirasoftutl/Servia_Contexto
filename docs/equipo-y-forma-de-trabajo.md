@@ -52,7 +52,7 @@ Las reglas completas están en el repo `.github` ([SCRUM.md](https://github.com/
 
 - **Issues:** siempre con plantilla (Historia, Tarea, Bug, QA, Épica o Sprint). Títulos: `[Historia] MVP-06 Registrar y editar el perfil del negocio`, `[Tarea] MVP-06 Endpoint para guardar el perfil`.
 - **Etiquetas:** `tipo: ...` la pone la plantilla; `área: ...` indica la parte del sistema; `bloqueado` si no puede avanzar. Estado, prioridad y puntos van en el tablero, no en etiquetas.
-- **Ramas:** `tipo/numero-descripcion-corta`, con el número de la issue de la tarea. Ejemplo: `feature/12-registro-cliente`.
+- **Ramas:** `tipo/numero-descripcion-corta`, con el número de la issue de la tarea. Ejemplo: `feature/12-registro-cliente`. El paso a paso (fetch, crear la rama, commits, PR) está en [`flujo-de-trabajo-git.md`](flujo-de-trabajo-git.md), y cada tarea lo trae ya lleno en su sección *Cómo trabajar esta issue*.
 - **Commits:** en español, en presente, con prefijo: `feat:`, `fix:`, `chore:`, `docs:`, `test:`.
 - **Pull requests:** hacia `main`, uno por issue, con `Closes #numero` y revisión de al menos otra persona.
 - **Ready:** historia con criterios de aceptación y estimada. Si pasa de 8 puntos se divide.

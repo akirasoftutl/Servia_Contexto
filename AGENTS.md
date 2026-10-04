@@ -23,6 +23,7 @@ Si trabajas desde otro repo, este repo suele estar clonado al lado, en `../Servi
 | Decisiones del PO (D1 a D11, T1 a T6) y pendientes | `docs/decisiones.md` |
 | Stack, flujo entre piezas y modelo de datos | `docs/arquitectura.md` |
 | Equipo, repos, sprints y convenciones de Git | `docs/equipo-y-forma-de-trabajo.md` |
+| Paso a paso para trabajar una issue: fetch, rama, commits, PR | `docs/flujo-de-trabajo-git.md` |
 | Términos y nombres en código | `docs/glosario.md` |
 | Backlog completo con todas las historias originales | `docs/historias-de-usuario.md` |
 
@@ -31,10 +32,11 @@ Si trabajas desde otro repo, este repo suele estar clonado al lado, en `../Servi
 1. **No reabras decisiones.** Lo que está en `docs/decisiones.md` ya lo decidió el PO. Si algo que te piden lo contradice, dilo y pregunta antes de hacerlo.
 2. **Cita reglas y historias por ID** (`RN-41`, `MVP-18`, `HU-C53`) en issues, PR y comentarios de código importantes.
 3. **No inventes alcance.** Si una petición cae fuera de las 29 historias del MVP, avisa que está fuera del MVP antes de construirla.
-4. **Respeta las convenciones de Git:** ramas `tipo/numero-descripcion`, commits `feat:`/`fix:`/`chore:`/`docs:`/`test:` en español, PR con `Closes #numero`. Nunca trabajes directo sobre `main`.
-5. **Pide confirmación antes de cualquier acción en GitHub** (crear issues, PR, etiquetas o repos, comentar, fusionar).
-6. **Todo en español:** textos de la app, issues, commits y documentación.
-7. **Si algo cambia, actualiza el contexto.** Una decisión nueva o una regla corregida se refleja en `docs/` en el mismo cambio (skill `actualizar-contexto`).
+4. **Respeta el flujo de Git** (`docs/flujo-de-trabajo-git.md`): actualiza `main` con `git fetch` y `git pull --ff-only`, trabaja en la rama de la issue (`tipo/numero-descripcion`), haz commits `feat:`/`fix:`/`chore:`/`docs:`/`test:` en español y abre el PR con `Closes #numero`. Nunca trabajes directo sobre `main`.
+5. **Toda issue de Tarea o de Reporte de error que crees lleva al final la sección *Cómo trabajar esta issue*** (`plantillas/seccion-rama.md`), llena con su repo, número y rama. Las historias, épicas, QA y registros de sprint no llevan rama.
+6. **Pide confirmación antes de cualquier acción en GitHub** (crear issues, PR, etiquetas o repos, comentar, fusionar).
+7. **Todo en español:** textos de la app, issues, commits y documentación.
+8. **Si algo cambia, actualiza el contexto.** Una decisión nueva o una regla corregida se refleja en `docs/` en el mismo cambio (skill `actualizar-contexto`).
 
 ## Lo que más se rompe
 

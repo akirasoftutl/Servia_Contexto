@@ -18,7 +18,8 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    ```
    Abre la issue que cierra (`Closes #…`) y, si es una tarea, su historia en `Servia_Contexto`. De ahí salen los criterios contra los que se revisa.
 2. **Convenciones** (reporta en una lista corta):
-   - Rama `feature|fix|chore|docs/<numero>-<descripcion>` con el número de la issue.
+   - Rama `feature|fix|chore|docs/<numero>-<descripcion>`, y el número es el de la issue que cierra el PR. Si la issue tiene sección *Cómo trabajar esta issue*, la rama debe ser la misma que indica.
+   - Rama actualizada con `main`: si `gh pr view` marca conflictos, pide `git fetch origin && git merge origin/main` (ver `docs/flujo-de-trabajo-git.md`, paso 6).
    - Commits en español con prefijo `feat:`, `fix:`, `chore:`, `docs:` o `test:`; nada de "cambios" o "avance".
    - Descripción con `Closes #numero` y la lista de verificación de la plantilla.
    - Un PR por issue y de tamaño razonable.

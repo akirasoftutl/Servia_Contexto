@@ -22,9 +22,10 @@ Servia_Contexto/
 │   ├── arquitectura.md            Stack, flujo y modelo de datos
 │   ├── equipo-y-forma-de-trabajo.md
 │   ├── glosario.md
+│   ├── flujo-de-trabajo-git.md    Paso a paso: fetch, rama, commits y PR
 │   └── historias-de-usuario.md    Backlog completo (212 historias)
 ├── skills/                        Skills del equipo (plugin "servia")
-├── plantillas/                    CLAUDE.md para los repos de código
+├── plantillas/                    CLAUDE.md para los repos de código y la sección de rama de las issues
 ├── fuentes/                       Word, Excel y PDF originales y corregidos
 └── .claude-plugin/                Manifiesto del plugin y del marketplace
 ```
@@ -68,7 +69,7 @@ Para recibir cambios: `/plugin marketplace update servia`.
 |---|---|
 | `contexto-servia` | Carga el contexto del proyecto en cualquier repo, aunque `Servia_Contexto` no esté clonado al lado. |
 | `historia-a-issue` | Crea la issue de una historia del MVP (y su épica si falta) con criterios, etiquetas y vínculo de sub-issue. |
-| `desglosar-historia` | Divide una historia en tareas por repo (API, PWA, Flutter) y una issue de QA, como sub-issues. |
+| `desglosar-historia` | Divide una historia en tareas por repo (API, PWA, Flutter) y una issue de QA, como sub-issues. Cada tarea trae los comandos para crear su rama, hacer commits y abrir su PR. |
 | `planear-sprint` | Prepara el registro de sprint con su objetivo, historias y capacidad. |
 | `verificar-reglas` | Revisa código, diseño o criterios contra las reglas de negocio y las decisiones. |
 | `revisar-pr` | Revisa un pull request contra los criterios de su issue, las reglas y las convenciones del equipo. |

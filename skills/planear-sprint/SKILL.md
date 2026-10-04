@@ -60,7 +60,7 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    ```bash
    gh issue create -R akirasoftutl/Servia_Contexto --title "[Sprint] Sprint N (dd/mm - dd/mm)" --label "tipo: sprint" --body-file <archivo>
    ```
-6. **Recuérdale al equipo** que en el tablero las historias comprometidas se pasan a *Ready* y se les asigna la *Iteration* del sprint, y que las que no tengan tareas se desglosan con la skill `desglosar-historia`.
+6. **Recuérdale al equipo** que en el tablero las historias comprometidas se pasan a *Ready* y se les asigna la *Iteration* del sprint, y que las que no tengan tareas se desglosan con la skill `desglosar-historia`. Cada tarea trae su sección *Cómo trabajar esta issue* con la rama y los comandos. El registro de sprint no lleva rama.
 
 ## Cierre del sprint (sábado)
 

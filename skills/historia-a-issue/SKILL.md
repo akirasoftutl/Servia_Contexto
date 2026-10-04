@@ -51,6 +51,9 @@ Están en `docs/` de Servia_Contexto. Desde esta skill: `../../docs/`. Si trabaj
    - Prioridad: Obligatoria | Deseable
    - Puntos sugeridos: N
    - Sprint planeado: N
+
+   ### Cómo se trabaja
+   Esta historia no lleva rama propia. Se divide en tareas (sub-issues) en `Servia_BE`, `Servia_UI` o `Servia_Movil`, y cada tarea trae los comandos para crear su rama, hacer commits y abrir su PR. Guía: [flujo de trabajo con Git](https://github.com/akirasoftutl/Servia_Contexto/blob/main/docs/flujo-de-trabajo-git.md).
    ```
    Título: `[Historia] MVP-06 Registrar y editar el perfil del negocio`.
 5. **Muestra al usuario** la lista de issues que vas a crear (títulos y épica) y **espera su confirmación**.
@@ -68,6 +71,7 @@ Están en `docs/` de Servia_Contexto. Desde esta skill: `../../docs/`. Si trabaj
    gh api -X POST repos/akirasoftutl/Servia_Contexto/issues/<num_epica>/sub_issues -F sub_issue_id=$HIJA_ID
    ```
 8. **Reporta** los enlaces creados. Recuerda que en el tablero el PO llena *Priority*, *Estimate* e *Iteration*.
+9. **Ofrece desglosarla** con la skill `desglosar-historia`. Las tareas son las que llevan rama, y cada una trae sus comandos de Git.
 
 ## No hagas
 
