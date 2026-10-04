@@ -3,6 +3,7 @@ Plantilla de la sección que las skills agregan al final de cada issue de Tarea 
 
 Cómo llenarla:
 - {{REPO}}: repo de la issue, por ejemplo Servia_BE.
+- {{BASE}}: rama de donde sale y a donde regresa. `dev` en Servia_BE, Servia_UI y Servia_Movil; `main` en Servia_Contexto.
 - {{NUM}}: número de la issue. Se conoce hasta que la issue existe, así que se crea primero y luego se agrega esta sección con `gh issue edit`.
 - {{RAMA}}: tipo/numero-descripcion-corta, según docs/flujo-de-trabajo-git.md. Por ejemplo feature/12-endpoint-perfil-negocio.
 - {{COMMIT_EJEMPLO}}: un commit realista para esta issue, con su prefijo (feat:, fix:, test:, docs:, chore:).
@@ -13,24 +14,24 @@ Copiar desde "### Cómo trabajar esta issue" hasta el final, sin este comentario
 -->
 ### Cómo trabajar esta issue
 
-Rama: `{{RAMA}}`. Guía completa: [flujo de trabajo con Git](https://github.com/akirasoftutl/Servia_Contexto/blob/main/docs/flujo-de-trabajo-git.md).
+Rama: `{{RAMA}}`, sale de `{{BASE}}` y su PR va hacia `{{BASE}}`. Guía completa: [flujo de trabajo con Git](https://github.com/akirasoftutl/Servia_Contexto/blob/main/docs/flujo-de-trabajo-git.md).
 
 **1. Toma la issue.** Asígnatela y muévela a *In progress* en el tablero.
 
-**2. Actualiza el repo.** Si no lo tienes, clónalo primero con `gh repo clone akirasoftutl/{{REPO}}`.
+**2. Actualiza `{{BASE}}`.** Si no tienes el repo, clónalo primero con `gh repo clone akirasoftutl/{{REPO}}`.
 
 ```bash
 cd ~/servia/{{REPO}}
 git status                      # sin cambios pendientes; si hay, haz commit o git stash
-git switch main
 git fetch origin
-git pull --ff-only origin main
+git switch {{BASE}}
+git pull --ff-only origin {{BASE}}
 ```
 
 **3. Crea la rama ligada a esta issue y cámbiate a ella.**
 
 ```bash
-gh issue develop {{NUM}} --name {{RAMA}} --base main --checkout
+gh issue develop {{NUM}} --name {{RAMA}} --base {{BASE}} --checkout
 ```
 
 Si la rama ya existe (alguien la empezó o vienes de otra computadora):
@@ -51,23 +52,23 @@ git commit -m "{{COMMIT_EJEMPLO}}"
 git push                        # si pide upstream: git push -u origin {{RAMA}}
 ```
 
-**5. Si `main` avanzó mientras trabajabas:**
+**5. Si `{{BASE}}` avanzó mientras trabajabas:**
 
 ```bash
 git fetch origin
-git merge origin/main           # resuelve conflictos, git add, git commit
+git merge origin/{{BASE}}        # resuelve conflictos, git add, git commit
 git push
 ```
 
-**6. Abre el pull request** y mueve la issue a *In review*:
+**6. Abre el pull request hacia `{{BASE}}`** y mueve la issue a *In review*:
 
 ```bash
-gh pr create --base main --title "{{TITULO_PR}}" --body "Closes #{{NUM}}"
+gh pr create --base {{BASE}} --title "{{TITULO_PR}}" --body "Closes #{{NUM}}"
 ```
 
 **7. Cuando se fusione:**
 
 ```bash
-git switch main && git pull --ff-only origin main
+git switch {{BASE}} && git pull --ff-only origin {{BASE}}
 git branch -d {{RAMA}}
 ```

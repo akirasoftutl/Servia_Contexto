@@ -19,7 +19,8 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    Abre la issue que cierra (`Closes #…`) y, si es una tarea, su historia en `Servia_Contexto`. De ahí salen los criterios contra los que se revisa.
 2. **Convenciones** (reporta en una lista corta):
    - Rama `feature|fix|chore|docs/<numero>-<descripcion>`, y el número es el de la issue que cierra el PR. Si la issue tiene sección *Cómo trabajar esta issue*, la rama debe ser la misma que indica.
-   - Rama actualizada con `main`: si `gh pr view` marca conflictos, pide `git fetch origin && git merge origin/main` (ver `docs/flujo-de-trabajo-git.md`, paso 6).
+   - **Base correcta:** en `Servia_BE`, `Servia_UI` y `Servia_Movil` el PR de una issue va hacia `dev`; en `Servia_Contexto`, hacia `main`. Un PR de issue hacia `main` en un repo de código está mal: pide `gh pr edit <N> --base dev`. La única excepción es el PR de cierre de sprint `dev` → `main` (ver abajo).
+   - Rama actualizada con su base: si `gh pr view` marca conflictos, pide `git fetch origin && git merge origin/dev` (o `origin/main` en `Servia_Contexto`). Ver `docs/flujo-de-trabajo-git.md`, paso 6.
    - Commits en español con prefijo `feat:`, `fix:`, `chore:`, `docs:` o `test:`; nada de "cambios" o "avance".
    - Descripción con `Closes #numero` y la lista de verificación de la plantilla.
    - Un PR por issue y de tamaño razonable.
@@ -30,5 +31,7 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    - **Aprobar:** cumple los criterios y no hay errores.
    - **Pedir cambios:** lista numerada de lo que se debe corregir y por qué.
    - **Comentar:** dudas que no bloquean.
+
+**PR de cierre de sprint (`dev` → `main`):** no se revisa código línea por línea, porque ya se revisó en cada PR hacia `dev`. Revisa que la lista de historias del PR coincida con las que pasaron QA en el registro del sprint, que no entre nada que haya fallado QA y que el PO esté de acuerdo.
 
 No publiques la revisión en GitHub (`gh pr review` o comentarios) sin que el usuario lo confirme. Por regla del equipo, nadie aprueba su propio PR.

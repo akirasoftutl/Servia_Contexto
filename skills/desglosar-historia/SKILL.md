@@ -57,6 +57,7 @@ Backend
 **Cada tarea lleva la sección *Cómo trabajar esta issue*** con los comandos ya llenos, para que quien la tome solo copie y pegue:
 
 - `{{REPO}}`: el repo de la tarea (`Servia_BE`, `Servia_UI` o `Servia_Movil`).
+- `{{BASE}}`: siempre `dev` en los repos de código. La rama sale de `dev` y su PR va hacia `dev`, donde QA la prueba.
 - `{{NUM}}`: el número de la tarea en ese repo.
 - `{{RAMA}}`: `feature/<num>-<descripcion>` para tareas de funcionalidad o `chore/<num>-<descripcion>` para configuración. La descripción sale del título: de 3 a 5 palabras, minúsculas, con guiones, sin acentos ni ñ y sin `[Tarea]` ni `MVP-xx`. Ejemplo: `[Tarea] MVP-06 Endpoint para guardar el perfil del negocio` en la issue 12 → `feature/12-endpoint-guardar-perfil-negocio`.
 - `{{COMMIT_EJEMPLO}}` y `{{TITULO_PR}}`: un mensaje realista para esta tarea, por ejemplo `feat: agregar endpoint para guardar el perfil del negocio`.
@@ -64,11 +65,11 @@ Backend
 
 Como el número se conoce hasta que la issue existe, primero se crea la tarea y después se le agrega la sección (paso 4).
 
-La issue de QA usa la plantilla *Pruebas (QA)*: título `[QA] MVP-06 …`, sección *Qué se prueba* con la referencia a la historia y *Casos de prueba* con un caso por criterio. **No lleva rama:** se prueba sobre la rama del PR o sobre `main`. Termina su cuerpo con esta nota:
+La issue de QA usa la plantilla *Pruebas (QA)*: título `[QA] MVP-06 …`, sección *Qué se prueba* con la referencia a la historia y *Casos de prueba* con un caso por criterio. **No lleva rama:** se prueba sobre `dev` cuando las tareas ya se fusionaron, o sobre la rama del PR antes de fusionarla. Termina su cuerpo con esta nota:
 
 ```
 ### Rama
-Esta issue no lleva rama. Para probar un PR antes de fusionarlo: `gh pr checkout <numero-del-pr> -R akirasoftutl/<repo>`. Si algo falla, abre un Reporte de error en ese repo; su rama será `fix/<numero>-<descripcion>`.
+Esta issue no lleva rama. Se prueba en `dev` (`git fetch origin && git switch dev && git pull --ff-only origin dev`) cuando las tareas de la historia ya se fusionaron ahí. Para probar un PR antes de fusionarlo: `gh pr checkout <numero-del-pr> -R akirasoftutl/<repo>`. Si algo falla, abre un Reporte de error en ese repo; su rama será `fix/<numero>-<descripcion>`, sale de `dev` y regresa a `dev`.
 ```
 
 ## Pasos

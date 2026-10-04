@@ -2,7 +2,44 @@
 
 Cómo se trabaja una issue de principio a fin. Cada issue de **Tarea** o de **Reporte de error** trae al final una sección *Cómo trabajar esta issue* con estos mismos pasos ya llenos con su repo, su número y el nombre de su rama.
 
-Regla base: **una issue = una rama = un pull request**. Nunca se trabaja directo sobre `main`.
+## Ramas
+
+En los repos de código (`Servia_BE`, `Servia_UI`, `Servia_Movil`):
+
+```mermaid
+gitGraph
+  commit id: "inicio"
+  branch dev
+  checkout dev
+  branch feature/12-perfil-negocio
+  checkout feature/12-perfil-negocio
+  commit id: "feat: ..."
+  commit id: "test: ..."
+  checkout dev
+  merge feature/12-perfil-negocio id: "PR #13 (Closes #12)"
+  branch fix/31-login-negocio
+  checkout fix/31-login-negocio
+  commit id: "fix: ..."
+  checkout dev
+  merge fix/31-login-negocio id: "PR #32"
+  checkout main
+  merge dev id: "Sprint 1 (QA aprobado)"
+```
+
+| Rama | Para qué | Quién sube ahí |
+|---|---|---|
+| `main` | Lo **entregable**: lo que ya pasó QA y aceptó el Product Owner. Se actualiza al cierre de cada sprint. | Nadie directo. Solo con el PR `dev` → `main`. |
+| `dev` | **Integración y QA.** Aquí se fusiona cada `feature/*` y `fix/*` terminado para que QA lo pruebe. Es la **rama por defecto**. | Nadie directo. Solo con PR desde una rama de issue. |
+| `feature/<num>-<descripcion>` | Una por cada **tarea**. Sale de `dev` y regresa a `dev`. | Quien tiene asignada la issue. |
+| `fix/<num>-<descripcion>` | Una por cada **reporte de error**. Sale de `dev` y regresa a `dev`. | Quien tiene asignada la issue. |
+| `chore/…` y `docs/…` | Configuración o documentación de un repo de código. Igual que `feature`. | Quien tiene asignada la issue. |
+
+Reglas:
+
+- **Una issue = una rama = un pull request.** Nunca se trabaja directo sobre `main` ni sobre `dev`.
+- Las ramas de issue **salen de `dev`** y su PR va **hacia `dev`**.
+- Como `dev` es la rama por defecto, `Closes #12` cierra la issue al fusionar el PR en `dev` y la tarjeta pasa sola a *Done*.
+- `Servia_Contexto` y `.github` solo usan `main`: ahí las ramas `docs/…` salen de `main` y regresan a `main`.
 
 ## Nombre de la rama
 
@@ -20,9 +57,9 @@ tipo/numero-descripcion-corta
 - `numero` es el **número de la issue en el repo donde está la rama**, no el de la historia.
 - La descripción sale del título de la issue: de 3 a 5 palabras, en minúsculas, separadas con guiones, **sin acentos ni ñ** (`configuracion`, `contrasena`) y sin la etiqueta `[Tarea]` ni el `MVP-xx`.
 
-## Pasos
+## Pasos para trabajar una issue
 
-Los ejemplos usan la tarea `#12` de `Servia_BE`. En tu issue vienen con tus datos.
+Los ejemplos usan la tarea `#12` de `Servia_BE`. En tu issue vienen con tus datos. En `Servia_Contexto` cambia `dev` por `main`.
 
 ### 1. Toma la issue
 
@@ -30,7 +67,7 @@ En el tablero, asígnate la issue (*Assignees*) y muévela a **In progress**.
 
 ### 2. Ten el repo al día
 
-Si es la primera vez, clónalo junto a los demás repos de Servia:
+Si es la primera vez, clónalo junto a los demás repos de Servia (al clonar quedas en `dev`, que es la rama por defecto):
 
 ```bash
 cd ~/servia
@@ -38,27 +75,28 @@ gh repo clone akirasoftutl/Servia_BE
 cd Servia_BE
 ```
 
-Si ya lo tienes, revisa que no tengas cambios sin guardar y actualiza `main`:
+Si ya lo tienes, revisa que no tengas cambios sin guardar y actualiza `dev`:
 
 ```bash
 cd ~/servia/Servia_BE
 git status                   # debe decir "nothing to commit"
-git switch main
 git fetch origin
-git pull --ff-only origin main
+git switch dev
+git pull --ff-only origin dev
 ```
 
-Si `git status` muestra cambios de otra cosa, guárdalos antes de cambiar de rama: haz commit en su rama o usa `git stash` (y después `git stash pop` para recuperarlos).
+- Si `git status` muestra cambios de otra cosa, guárdalos antes de cambiar de rama: haz commit en su rama o usa `git stash` (y después `git stash pop` para recuperarlos).
+- Si clonaste el repo antes de que existiera `dev` y `git switch dev` falla, corre `git fetch origin` y vuelve a intentarlo; git crea tu `dev` local a partir de `origin/dev`.
 
-### 3. Crea la rama y cámbiate a ella
+### 3. Crea la rama desde `dev` y cámbiate a ella
 
-**Opción recomendada:** con `gh`. Crea la rama en GitHub desde `main`, la liga a la issue (aparece en *Development*) y te cambia a ella:
+**Opción recomendada:** con `gh`. Crea la rama en GitHub desde `dev`, la liga a la issue (aparece en *Development*) y te cambia a ella:
 
 ```bash
-gh issue develop 12 --name feature/12-endpoint-perfil-negocio --base main --checkout
+gh issue develop 12 --name feature/12-endpoint-perfil-negocio --base dev --checkout
 ```
 
-**Opción solo con git:**
+**Opción solo con git** (estando en `dev` actualizado):
 
 ```bash
 git switch -c feature/12-endpoint-perfil-negocio
@@ -105,13 +143,13 @@ git push                                                # las siguientes
 
 Si creaste la rama con `gh issue develop`, ya existe en GitHub y basta con `git push`.
 
-### 6. Si `main` avanzó mientras trabajabas
+### 6. Si `dev` avanzó mientras trabajabas
 
-Trae los cambios de `main` a tu rama antes de abrir o actualizar el PR:
+Trae los cambios de `dev` a tu rama antes de abrir o actualizar el PR:
 
 ```bash
 git fetch origin
-git merge origin/main
+git merge origin/dev
 ```
 
 Si hay conflictos: abre los archivos marcados, deja el código correcto, y después:
@@ -122,12 +160,13 @@ git commit
 git push
 ```
 
-### 7. Abre el pull request
+### 7. Abre el pull request hacia `dev`
 
 ```bash
-gh pr create --base main --title "feat: validar y guardar el perfil del negocio" --body "Closes #12"
+gh pr create --base dev --title "feat: validar y guardar el perfil del negocio" --body "Closes #12"
 ```
 
+- La base **siempre es `dev`** en los repos de código. Si te equivocas, cámbiala en el PR (*Edit* junto al título) o con `gh pr edit <num> --base dev`.
 - La descripción **debe** llevar `Closes #12` para que la issue se cierre sola al fusionar.
 - Pide revisión a un compañero (`--reviewer <usuario>`) y mueve la issue a **In review**.
 - Si te piden cambios, haz más commits en la misma rama y `git push`. El PR se actualiza solo.
@@ -135,19 +174,40 @@ gh pr create --base main --title "feat: validar y guardar el perfil del negocio"
 ### 8. Después de fusionar
 
 ```bash
-git switch main
-git pull --ff-only origin main
+git switch dev
+git pull --ff-only origin dev
 git branch -d feature/12-endpoint-perfil-negocio
 git fetch --prune
 ```
+
+## QA en `dev`
+
+Cuando un PR se fusiona en `dev`, ya se puede probar.
+
+1. Quien hace QA actualiza su copia de `dev` (`git switch dev && git pull --ff-only origin dev`) o prueba en el ambiente que se despliegue desde `dev`.
+2. Sigue los casos de la issue de *Pruebas (QA)* de la historia y los marca conforme pasan.
+3. Si algo falla, abre un *Reporte de error* en el repo correspondiente. Su rama `fix/<num>-…` sale de `dev` y regresa a `dev` con el mismo flujo.
+4. Para probar un PR **antes** de fusionarlo: `gh pr checkout <numero-del-pr>`.
+
+## Pasar `dev` a `main` (cierre del sprint)
+
+El sábado, después de la revisión del sprint, lo que pasó QA y aceptó el PO se pasa a `main`:
+
+```bash
+gh pr create -R akirasoftutl/Servia_BE --base main --head dev --title "chore: liberar el Sprint 1" --body "Historias: MVP-01, MVP-02, MVP-03, MVP-06. QA aprobado."
+```
+
+- Lo abre el Scrum Master o el PO, uno por repo.
+- Si algo en `dev` **no** pasó QA, primero se corrige en `dev` (con una rama `fix/…`) o se revierte con un PR, y después se pasa a `main`.
+- Nadie fusiona `dev` → `main` sin que QA y el PO estén de acuerdo.
 
 ## Qué issues llevan rama
 
 | Issue | ¿Rama? |
 |---|---|
-| Tarea | Sí, en el repo de la tarea. |
-| Reporte de error | Sí, tipo `fix`, en el repo donde está el error. |
+| Tarea | Sí, `feature/…` o `chore/…`, desde `dev`, en el repo de la tarea. |
+| Reporte de error | Sí, `fix/…`, desde `dev`, en el repo donde está el error. |
 | Historia de usuario | No. Se trabaja con las ramas de sus tareas. |
 | Épica | No. |
-| Pruebas (QA) | No. Se prueba sobre la rama del PR o sobre `main`; si algo falla se abre un Reporte de error, que sí lleva rama. |
+| Pruebas (QA) | No. Se prueba sobre `dev` o sobre la rama del PR; si algo falla se abre un Reporte de error, que sí lleva rama. |
 | Registro de sprint | No. |

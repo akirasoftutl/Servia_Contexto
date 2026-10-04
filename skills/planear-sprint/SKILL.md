@@ -64,4 +64,12 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
 
 ## Cierre del sprint (sábado)
 
-Si piden cerrar el sprint, llena *Revisión* y *Retrospectiva* en el registro con lo que diga el equipo (`gh issue edit` o un comentario), y si cambió el plan, ajusta la tabla *Plan de sprints* de `mvp.md` con la skill `actualizar-contexto`.
+Si piden cerrar el sprint:
+
+1. Llena *Revisión* y *Retrospectiva* en el registro con lo que diga el equipo (`gh issue edit` o un comentario).
+2. **Propón pasar `dev` a `main`** en cada repo de código que tuvo cambios, solo con lo que pasó QA y aceptó el PO. Muestra los PR que vas a abrir y espera la confirmación:
+   ```bash
+   gh pr create -R akirasoftutl/<repo> --base main --head dev --title "chore: liberar el Sprint N" --body "Historias: MVP-… . QA aprobado. Registro: akirasoftutl/Servia_Contexto#<num>"
+   ```
+   Si en `dev` hay algo que no pasó QA, primero se corrige con una rama `fix/…` o se revierte, y después se abre este PR.
+3. Si cambió el plan, ajusta la tabla *Plan de sprints* de `mvp.md` con la skill `actualizar-contexto`.

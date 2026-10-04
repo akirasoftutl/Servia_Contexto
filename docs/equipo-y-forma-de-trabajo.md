@@ -54,7 +54,8 @@ Las reglas completas están en el repo `.github` ([SCRUM.md](https://github.com/
 - **Etiquetas:** `tipo: ...` la pone la plantilla; `área: ...` indica la parte del sistema; `bloqueado` si no puede avanzar. Estado, prioridad y puntos van en el tablero, no en etiquetas.
 - **Ramas:** `tipo/numero-descripcion-corta`, con el número de la issue de la tarea. Ejemplo: `feature/12-registro-cliente`. El paso a paso (fetch, crear la rama, commits, PR) está en [`flujo-de-trabajo-git.md`](flujo-de-trabajo-git.md), y cada tarea lo trae ya lleno en su sección *Cómo trabajar esta issue*.
 - **Commits:** en español, en presente, con prefijo: `feat:`, `fix:`, `chore:`, `docs:`, `test:`.
-- **Pull requests:** hacia `main`, uno por issue, con `Closes #numero` y revisión de al menos otra persona.
+- **Ramas fijas:** en los repos de código, `main` (entregable, se actualiza al cierre de cada sprint) y `dev` (integración y QA, rama por defecto). En `Servia_Contexto` solo `main`.
+- **Pull requests:** hacia `dev` en los repos de código (hacia `main` en `Servia_Contexto`), uno por issue, con `Closes #numero` y revisión de al menos otra persona. Al cierre del sprint se abre un PR `dev` → `main` por repo.
 - **Ready:** historia con criterios de aceptación y estimada. Si pasa de 8 puntos se divide.
-- **Done:** cumple los criterios, PR revisado y fusionado, QA aprobado y el PO la aceptó.
+- **Done:** cumple los criterios, PR revisado y fusionado en `dev`, QA aprobado en `dev` y el PO la aceptó. Llega a `main` con el PR de cierre del sprint.
 - **Idioma:** todo en español: issues, commits, documentación y textos de las apps.
