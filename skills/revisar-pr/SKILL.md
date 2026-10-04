@@ -13,9 +13,14 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
 
 1. **Lee el PR y su contexto:**
    ```bash
-   gh pr view <N> -R akirasoftutl/<repo> --json title,body,headRefName,commits,files,closingIssuesReferences
+   gh pr view <N> -R akirasoftutl/<repo> --json title,body,headRefName,baseRefName,commits,files,mergeable
    gh pr diff <N> -R akirasoftutl/<repo>
    ```
+   Issues que cierra el PR (con GraphQL, porque `gh pr view` no trae este dato en versiones viejas de `gh`, como la 2.45 de Ubuntu):
+   ```bash
+   gh api graphql -f query='{repository(owner:"akirasoftutl",name:"<repo>"){pullRequest(number:<N>){closingIssuesReferences(first:10){nodes{number title repository{name}}}}}}' --jq '.data.repository.pullRequest.closingIssuesReferences.nodes'
+   ```
+   Si la lista sale vacía, el PR no tiene `Closes #numero` (o apunta a otra rama que no es la de por defecto): repórtalo como problema de convenciones.
    Abre la issue que cierra (`Closes #…`) y, si es una tarea, su historia en `Servia_Contexto`. De ahí salen los criterios contra los que se revisa.
 2. **Convenciones** (reporta en una lista corta):
    - Rama `feature|fix|chore|docs/<numero>-<descripcion>`, y el número es el de la issue que cierra el PR. Si la issue tiene sección *Cómo trabajar esta issue*, la rama debe ser la misma que indica.
