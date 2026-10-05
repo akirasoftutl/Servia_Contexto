@@ -33,7 +33,7 @@ Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20
 | P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
 | P1 | `Servia_BE#17` | Proyecto base de NestJS — **Done**, PR #25 | ZavalaUriel |
 | P1 | `Servia_UI#3` | Proyecto base de la PWA — **Done**, PR #12 | ZavalaUriel |
-| P1 | `Servia_Movil#1` | Proyecto base de Flutter | Jonathan (provisional) |
+| P1 | `Servia_Movil#1` | Proyecto base de Flutter | Jonathan |
 | P1 | `Servia_UI#5` | Wireframes del panel del negocio | Adrianna |
 | P1 | `Servia_Movil#3` | Wireframes de la app del cliente | ZavalaUriel, Jonathan |
 | P1 | `Servia_Contexto#9` | Configurar el tablero (campos y pestañas ya hechos; faltan *Estimate* y cerrar la issue) | ZavalaUriel, Jonathan |
@@ -56,7 +56,7 @@ Todas las QA son P2.
 |---|---|
 | Adrianna | `Servia_BE#23` y `Servia_UI#6`, `#7`, `#8` |
 | Osvaldo | `Servia_BE#21`, `#22` y `#24` |
-| Jonathan (Scrum Master; las de Flutter son provisionales) | `Servia_Movil#4` y `#5` |
+| Jonathan (también Scrum Master) | `Servia_Movil#4` y `#5` |
 | ZavalaUriel | Las 5 de QA: `Servia_Movil#6`, `#7` y `Servia_UI#9`, `#10`, `#11` |
 
 ## Reparto de la API entre Adrianna y Osvaldo
@@ -99,7 +99,6 @@ Decidido por el PO el 04/10/2026 y asignado en GitHub el 05/10/2026, cuando los 
 
 ## Pendientes abiertos
 
-- Jonathan es el **Scrum Master** desde el 05/10/2026. Falta decidir si conserva las issues de Flutter (`Servia_Movil#1`, `#4` y `#5`) o pasan a otra persona.
 - Elegir **sector y categorías** (`Servia_Contexto#5`): bloquea MVP-06 en el Sprint 1.
 - Llenar *Estimate* en el tablero en la planeación.
 - Copiar la clave VAPID al `.env` de `Servia_UI` cuando llegue el push web (MVP-29). Está en la consola de Firebase, en *Cloud Messaging → Certificados push web*.
