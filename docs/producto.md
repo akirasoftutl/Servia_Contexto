@@ -10,6 +10,43 @@ Una plataforma donde los **negocios de Belleza y Bienestar Lifestyle** publican 
 
 Proyecto de las materias *Desarrollo móvil progresivo* y *Desarrollo web progresivo* (UTL). Profesores: Alejandro y Dario.
 
+## Categorias 
+La plataforma tendra las siguientes categorias disponibles para  la promocion de los servicios
+Sector: Belleza y Bienestar Lifestyle
+
+**1. Cuidado del Cabello y Barba**
+   
+   - Barberías y Cuidado Masculino
+   - Peluquerías y Estéticas Unisex
+   - Salones Especializados en Colorimetría y Alaciados
+   - Centros de Tratamientos Capilares e Hidratación
+
+**2. Estética Facial y Corporal**
+    
+   - Spas y Centros de Relajación / Masajes
+   - Centros de Cosmetología y Facialistas
+   - Salones de Depilación (Cera, Hilo, Láser no médico)
+   - Bronceado y Cuidado de la Piel
+
+**3. Uñas, Pestañas y Cejas**
+
+   - Salones de Uñas (Nail Bars / Acrílico / Gelish)
+   - Estudiose de Cejas y Microblading
+   - Aplicación y Diseño de Pestañas (Lash Extensions)
+
+**4. Fitness y Acondicionamiento Físico**
+
+   - Gimnasios Tradicionales y De Alto Rendimiento
+   - Estudios de Yoga, Pilates y Barre
+   - Centros de CrossFit y Entrenamiento Funcional
+   - Academias de Danza, Baile y Pole Dance
+
+**5. Cosmética y Suministros de Belleza**
+   
+   - Tiendas de Maquillaje y Cosmética
+   - Distribuidores de Productos Profesionales para Salones
+   - Tiendas de Cuidado de la Piel (Skincare) y Cosmética Natural
+
 ## Quién usa qué
 
 | Usuario | App | Qué hace en el MVP |
