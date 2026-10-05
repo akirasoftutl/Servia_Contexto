@@ -2,11 +2,11 @@
 
 ## Qué es Servia
 
-Una plataforma donde los **negocios** publican sus servicios y administran sus citas, y los **clientes** encuentran esos servicios y los reservan.
+Una plataforma donde los **negocios de Belleza y Bienestar Lifestyle** publican sus servicios y administran sus citas, y los **clientes** encuentran esos servicios y los reservan.
 
 - **Problema:** a los clientes les cuesta encontrar servicios y llevar sus reservas, y los negocios pequeños no tienen un lugar centralizado para promocionarse y atender solicitudes.
 - **Objetivo:** una app móvil y una web que conecten negocios que ofrecen servicios con clientes que quieren contratarlos.
-- **Sector:** el equipo se va a enfocar en **un solo sector**. Todavía no se elige cuál (decisión D7, pendiente).
+- **Sector:** negocios de Belleza y Bienestar Lifestyle*.
 
 Proyecto de las materias *Desarrollo móvil progresivo* y *Desarrollo web progresivo* (UTL). Profesores: Alejandro y Dario.
 
