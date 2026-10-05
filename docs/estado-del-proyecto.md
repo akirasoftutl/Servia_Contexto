@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones actualizadas el mismo día). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones y proyectos base actualizados el mismo día). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
 | Repo | Visibilidad | Rama por defecto | Ramas fijas | Contenido hoy |
 |---|---|---|---|---|
-| `Servia_BE` | Privado | `dev` | `main`, `dev` | Solo `README.md`. El proyecto base es la issue #17. |
-| `Servia_UI` | Privado | `dev` | `main`, `dev` | Solo `README.md`. El proyecto base es la issue #3. |
+| `Servia_BE` | Privado | `dev` | `main`, `dev` | Proyecto base de NestJS en el PR #25 (rama `chore/17-proyecto-base-nestjs`), esperando revisión. Detalle en `docs/arquitectura.md`. |
+| `Servia_UI` | Privado | `dev` | `main`, `dev` | Proyecto base de la PWA en el PR #12 (rama `chore/3-proyecto-base-pwa`), esperando revisión. Detalle en `docs/arquitectura.md`. |
 | `Servia_Movil` | Privado | `dev` | `main`, `dev` | Solo `README.md`. El proyecto base es la issue #1. |
 | `Servia_Contexto` | Privado | `main` | `main` | Este repo. |
 | `.github` | Público | `main` | `main` | Plantillas de issues, etiquetas, guía de Scrum y 3 workflows: *Agregar issues al tablero*, *Sincronizar etiquetas* y *Cerrar historias y épicas terminadas*. |
@@ -16,7 +16,7 @@ Antes se llamaban `Servio_UI` y `AkiraSoft_BE`; GitHub redirige los nombres viej
 
 **Equipo en GitHub:**
 - Miembros: `ZavalaUriel` (PO), `IDGS-803-23001507` (Jonathan) y `IDGS-903-23001503` (sin confirmar de quién es).
-- Con invitación pendiente: `IDGS-803-23001358` (Adrianna) y `Osvaldogms23` (Osvaldo). No se les pueden asignar issues hasta que acepten.
+- Con invitación pendiente: `IDGS-803-23001358` (Adrianna) y `Osvaldogms23` (Osvaldo). No se les pueden asignar issues hasta que acepten en https://github.com/orgs/akirasoftutl/invitation (botón *Join akirasoftutl*). Los dos están invitados con rol **admin** de la organización; si deben ser solo miembros, cambiarlo en *People → Invitations*.
 - Aún no existen los equipos `product-owner`, `scrum-master` y `desarrollo` (`scripts/crear-equipos.sh` del repo `.github`).
 
 **Restricción del plan Free:** `main` y `dev` no se pueden proteger porque los repos son privados. No subir directo a esas ramas es un acuerdo del equipo.
@@ -31,8 +31,8 @@ Registro: `Servia_Contexto#3`. Todas las tareas están en *Ready*.
 | P0 | `Servia_Contexto#5` | Elegir el sector y su catálogo de categorías (D7) | ZavalaUriel, Jonathan |
 | P0 | `Servia_Contexto#4` | Elegir al Scrum Master | ZavalaUriel, Jonathan |
 | P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
-| P1 | `Servia_BE#17` | Proyecto base de NestJS | ZavalaUriel |
-| P1 | `Servia_UI#3` | Proyecto base de la PWA | ZavalaUriel |
+| P1 | `Servia_BE#17` | Proyecto base de NestJS — **In review**, PR #25 | ZavalaUriel |
+| P1 | `Servia_UI#3` | Proyecto base de la PWA — **In review**, PR #12 | ZavalaUriel |
 | P1 | `Servia_Movil#1` | Proyecto base de Flutter | Jonathan (provisional) |
 | P1 | `Servia_UI#5` | Wireframes del panel del negocio | ZavalaUriel, Jonathan → **pasa a Adrianna** (ver *Asignaciones pendientes*) |
 | P1 | `Servia_Movil#3` | Wireframes de la app del cliente | ZavalaUriel, Jonathan |
@@ -116,6 +116,12 @@ Después de asignarlas, mueve estas filas a las tablas de arriba y borra esta se
 - Las historias se crearon primero en `Servia_Contexto` con tareas aparte en cada repo. El PO pidió que vivieran en el repo donde se programan (decisión T8): se cerraron `Servia_Contexto#11`, `#12`, `#13` y `#15` y se reemplazaron por las de la tabla del Sprint 1.
 - Las tareas de modelo de datos, Firebase y wireframes se movieron de `Servia_Contexto` a los repos de código (`Servia_BE#19`, `#20`, `Servia_Movil#3`), y se creó `Servia_UI#5`.
 - Se cerró `Servia_BE#14` (una épica de prueba).
+
+## Notas técnicas de los proyectos base
+
+- Nest CLI 12 y Vite 8 generan los proyectos con **oxlint** y **Vitest** en lugar de ESLint y Jest. Los comandos siguen siendo `npm run lint` y `npm test`, que es lo que deben correr las tareas de integración continua (`Servia_BE#18`, `Servia_UI#4`, `Servia_Movil#2`).
+- npm 11 deja **sin aprobar** los scripts de instalación de `@firebase/util`, `protobufjs` y `@scarf/scarf` (telemetría de Swagger). No son necesarios; es normal ver el aviso `allow-scripts` al hacer `npm install`.
+- Los tres repos de código se clonan **junto a** `Servia_Contexto` (misma carpeta) para que su `CLAUDE.md` importe `../Servia_Contexto/AGENTS.md`.
 
 ## Pendientes abiertos
 

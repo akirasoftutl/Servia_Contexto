@@ -34,6 +34,43 @@ flowchart LR
 - **Push.** La API guarda los tokens de FCM de cada usuario y manda el aviso cuando cambia el estado de una reserva. En iPhone, el push web de la PWA solo llega si está instalada en la pantalla de inicio (iOS 16.4 o posterior).
 - **Fechas.** Se guardan en UTC y se muestran en la zona horaria de México (`America/Mexico_City`).
 
+## Lo que ya está implementado
+
+Proyectos base del Sprint 0. Cada repo tiene además su `README.md` (cómo correrlo) y su `CLAUDE.md` (comandos y convenciones).
+
+### API (`Servia_BE`), PR #25
+
+| Tema | Cómo quedó |
+|---|---|
+| Versiones | NestJS 12 (TypeScript estricto, **módulos ES**: los imports locales llevan `.js`), firebase-admin 14, Node 22 o más nuevo |
+| Lint y pruebas | **oxlint** (`npm run lint`) y **Vitest** (`npm test`, `npm run test:e2e`). Prettier para formato. Son los que trae NestJS 12 en lugar de ESLint y Jest |
+| Puerto | 3000. Swagger en `/docs`, salud en `GET /salud` |
+| Configuración | `src/configuracion.ts` lee el `.env` (`PORT`, `CORS_ORIGENES`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`). CORS acepta por defecto `localhost:5173` y `localhost:4173` |
+| Firebase | `FirebaseService` (`src/comun/firebase`) es el único acceso: `auth()`, `firestore()` y `messaging()`. Sin credenciales la API arranca y esas llamadas responden **503** |
+| Autenticación | Guard **global** `FirebaseAuthGuard`: toda ruta pide `Authorization: Bearer <ID token>` y responde 401 si falta o no es válido. Las rutas públicas llevan `@Publico()`; el usuario se obtiene con `@UsuarioActual()` → `{ uid, correo, tipo }`, donde `tipo` es el custom claim `cliente`/`negocio` |
+| Validación | `ValidationPipe` global con `whitelist` y `forbidNonWhitelisted`: los DTO con `class-validator` rechazan campos de más |
+| Módulos | `comun` (global), `salud`, `auth`, `usuarios`, `negocios` (los tres últimos vacíos, listos para MVP-01 a MVP-06) |
+
+Para agregar un endpoint protegido: crear el controlador en su módulo; el guard ya lo protege. Para uno público (por ejemplo el registro), ponerle `@Publico()`. Para el tipo de cuenta (MVP-03, `Servia_BE#23`) se agrega un decorador que revise `tipo`.
+
+### Panel del negocio (`Servia_UI`), PR #12
+
+| Tema | Cómo quedó |
+|---|---|
+| Versiones | React 19, Vite 8, TypeScript, React Router 8, Firebase web 12, vite-plugin-pwa 2 |
+| Lint y pruebas | **oxlint** (`npm run lint`) y **Vitest + Testing Library** con jsdom (`npm test`) |
+| Puertos | `npm run dev` en 5173 (service worker apagado); `npm run build && npm run preview` en 4173 para probar la PWA instalable |
+| PWA | Manifest *Servia · Panel del negocio* (`es-MX`, `standalone`, color `#E27441`), íconos 192/512/maskable generados del logo en `public/`, service worker con `registerType: autoUpdate` |
+| Firebase | `src/servicios/firebase.ts` exporta `auth` (o `null` si faltan las variables `VITE_FIREBASE_*`) y `firebaseConfigurado` |
+| API | `api<T>(ruta, opciones)` en `src/servicios/api.ts`: usa `VITE_API_URL`, agrega el token de Firebase si hay sesión y lanza `ErrorApi` con `estado` (código HTTP) y el mensaje del servidor |
+| Rutas | `src/router.tsx` con `Layout` (encabezado de Servia), `Inicio` (provisional: muestra si ve a la API y a Firebase) y `NoEncontrado` |
+
+Para agregar una pantalla: crear la página en `src/paginas`, agregarla a `rutas` en `src/router.tsx` y llamar a la API con `api()`.
+
+### App del cliente (`Servia_Movil`)
+
+Todavía sin proyecto base (`Servia_Movil#1`).
+
 ## Modelo de datos (borrador para el Sprint 0)
 
 Propuesta inicial. Se confirma en el Sprint 0 y, cuando cambie, se actualiza aquí.
