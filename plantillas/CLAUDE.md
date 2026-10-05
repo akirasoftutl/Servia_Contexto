@@ -18,13 +18,19 @@
 
 ## Comandos
 
-<!-- Llenar en el Sprint 0, cuando exista el proyecto base. -->
+<!-- Servia_BE y Servia_UI ya tienen su CLAUDE.md con estos datos; úsalos de ejemplo. -->
 - Instalar dependencias:
 - Correr en local:
 - Pruebas:
 - Lint:
 
+## Convenciones del código
+
+<!-- Lo propio de este repo: estructura de carpetas, cómo se agrega una ruta/pantalla, cómo se llama a la API. Ver docs/arquitectura.md, sección "Lo que ya está implementado". -->
+- Las reglas de negocio se validan en la API, nunca solo en las apps (decisión T3).
+- Textos de la interfaz, issues y commits en español.
+
 ## Cómo trabajar aquí
 
-- Las issues de tarea de este repo son sub-issues de una historia en `Servia_Contexto`. Antes de programar, lee los criterios de esa historia.
+- Cada issue de este repo es la parte de una historia que le toca a este repo (o una tarea técnica), con su propia rama y su PR hacia `dev` (decisión T8). Lee sus secciones *Qué hay que hacer*, *Criterios* y *Cómo probarlo* antes de programar.
 - Antes de abrir un PR que toque reservas, horarios o cuentas, usa la skill `verificar-reglas`.
