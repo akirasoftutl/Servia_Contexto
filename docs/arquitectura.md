@@ -23,7 +23,7 @@ flowchart LR
 
 ## Reglas técnicas que salen de las reglas de negocio
 
-- **Login.** Firebase Authentication maneja contraseñas, el correo de recuperación y el correo único (RN-02). El tipo de cuenta (`cliente` o `negocio`, RN-09) se guarda en el perfil del usuario en Firestore y la API lo revisa en cada endpoint. Cada app rechaza cuentas del otro tipo.
+- **Login.** Firebase Authentication maneja contraseñas, el correo de recuperación y el correo único (RN-02). El tipo de cuenta (`cliente` o `negocio`, RN-09) se guarda en el perfil del usuario en Firestore y como *custom claim* `tipo` en el token, que la API revisa en cada endpoint. Cada app rechaza cuentas del otro tipo.
 - **Nada de escrituras directas a Firestore desde las apps.** Las reglas de seguridad de Firestore niegan las escrituras de los clientes. Las lecturas en tiempo real son opcionales y solo de documentos propios.
 - **Sin dobles reservas (RN-30, RN-40, RN-61).** Crear y confirmar una reserva se hace dentro de una **transacción** de Firestore que vuelve a leer las reservas activas del negocio en ese día y verifica que no se traslapen.
 - **Vencimiento a las 2 horas (RN-57, RN-58).** Cada reserva guarda `venceEn = min(creadaEn + 2 h, inicio)`. Hay dos mecanismos:
@@ -36,7 +36,20 @@ flowchart LR
 
 ## Lo que ya está implementado
 
-Proyectos base del Sprint 0. Cada repo tiene además su `README.md` (cómo correrlo) y su `CLAUDE.md` (comandos y convenciones).
+Proyectos base del Sprint 0, ya fusionados en `dev`. Cada repo tiene además su `README.md` (cómo correrlo) y su `CLAUDE.md` (comandos y convenciones).
+
+### Proyecto de Firebase (`Servia_BE#20`)
+
+| Tema | Cómo quedó |
+|---|---|
+| Proyecto | **Servia**, ID `servia-akirasoft`, plan Spark (gratuito), sin Google Analytics ni Gemini |
+| Authentication | Correo y contraseña |
+| Firestore | Base `(default)`, edición Standard, ubicación `nam5` (no se puede cambiar). Reglas en **modo producción**: niegan todo a las apps; la API entra con la cuenta de servicio, que no pasa por las reglas. Sin copias de seguridad (piden el plan Blaze) |
+| Cloud Messaging | API v1 habilitada y un par de claves para push web (VAPID) |
+| Apps registradas | Web *Servia Panel (PWA)* y Android *Servia Cliente* con paquete `com.akirasoft.servia`. iOS no |
+| Acceso a la consola | El PO es propietario; Jonathan, Adrianna y Osvaldo son editores |
+
+La guía para configurar cada repo (variables del `.env`, de dónde sale cada valor y cómo se conecta Flutter) está en `Servia_BE/docs/firebase.md`. La llave de la cuenta de servicio se comparte por privado y nunca va en un repo.
 
 ### API (`Servia_BE`), PR #25
 
@@ -69,7 +82,7 @@ Para agregar una pantalla: crear la página en `src/paginas`, agregarla a `rutas
 
 ### App del cliente (`Servia_Movil`)
 
-Todavía sin proyecto base (`Servia_Movil#1`).
+Todavía sin proyecto base (`Servia_Movil#1`). La app Android ya está registrada en Firebase con el paquete `com.akirasoft.servia`: al crear el proyecto se conecta con `flutterfire configure --project=servia-akirasoft --platforms=android`, eligiendo esa app en lugar de crear otra.
 
 ## Modelo de datos (borrador para el Sprint 0)
 
