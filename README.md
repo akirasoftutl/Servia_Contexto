@@ -23,10 +23,12 @@ Servia_Contexto/
 │   ├── equipo-y-forma-de-trabajo.md
 │   ├── glosario.md
 │   ├── flujo-de-trabajo-git.md    Paso a paso: fetch, rama, commits y PR
+│   ├── tablero.md                 Pestañas, campos Prioridad y Sprint, IDs y comandos
+│   ├── estado-del-proyecto.md     Qué issues existen hoy y en qué sprint
 │   └── historias-de-usuario.md    Backlog completo (212 historias)
 ├── skills/                        Skills del equipo (plugin "servia")
 ├── plantillas/                    CLAUDE.md para los repos de código y el formato de las issues
-├── fuentes/                       Word, Excel y PDF originales y corregidos
+├── fuentes/                       Word, Excel y PDF originales y corregidos, y la guía de GitHub con capturas
 └── .claude-plugin/                Manifiesto del plugin y del marketplace
 ```
 

@@ -13,6 +13,7 @@ description: Carga el contexto del proyecto Servia (producto, MVP de 29 historia
    - Vas a trabajar con issues, ramas o PR → `equipo-y-forma-de-trabajo.md` y `flujo-de-trabajo-git.md`.
    - Vas a crear una issue → créala en el repo donde se programa y escribe su cuerpo con `../../plantillas/issue.md` (o `issue-qa.md` para QA). Para historias del MVP usa la skill `historia-a-issue`.
    - Necesitas saber de dónde salió una historia o qué quedó fuera del MVP → `historias-de-usuario.md`.
+   - Necesitas saber qué issues existen, en qué sprint y de quién → `estado-del-proyecto.md`; para manejar el tablero → `tablero.md`.
 3. Si `../Servia_Contexto/` existe junto al repo actual, puede tener una versión más nueva de los documentos que la del plugin instalado. Si no coinciden, usa la del repo clonado.
 
 No repitas todo el contexto al usuario; úsalo para trabajar y cita IDs (`MVP-18`, `RN-41`, `D4`) cuando expliques una decisión.

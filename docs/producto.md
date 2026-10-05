@@ -46,5 +46,6 @@ Están en [`../fuentes/`](../fuentes/):
 | `Historias_de_Usuario_Servia_original.ods` | Backlog y 211 historias originales. |
 | `Historias_de_Usuario_Servia_corregido.ods` | Backlog corregido, 212 historias y columna *Motivo del cambio*. |
 | `MVP_Historias_Consolidadas.pdf` | El MVP en el formato del documento del proyecto. |
+| `Guia_GitHub_Servia.pdf` | Guía para el equipo con capturas: repos, cómo leer y trabajar una issue, el tablero, QA, épicas y automatizaciones. |
 
 Si un documento de origen y un archivo de `docs/` no coinciden, manda el de `docs/`, porque es el que se mantiene al día.

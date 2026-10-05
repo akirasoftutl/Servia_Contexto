@@ -22,7 +22,7 @@
 | `Servia_Movil` | App del cliente (Flutter) | Historias (parte de la app), QA del cliente, tareas y errores de la app |
 | `.github` | Plantillas, etiquetas, workflows y la guía de Scrum de la organización | Cambios a la configuración de la organización |
 
-**Una issue = una rama = un PR, en el repo donde se programa.** Una historia del MVP que toca la API y una app se divide en una issue por repo (por ejemplo, MVP-01 es `Servia_BE#21` para la API y `Servia_Movil#4` para la app), más una issue de QA en el repo de la app. Todas son **sub-issues de su épica** en `Servia_Contexto`, y la épica se cierra sola cuando todas están cerradas. Todo llega solo al [tablero](https://github.com/orgs/akirasoftutl/projects/1).
+**Una issue = una rama = un PR, en el repo donde se programa.** Una historia del MVP que toca la API y una app se divide en una issue por repo (por ejemplo, MVP-01 es `Servia_BE#21` para la API y `Servia_Movil#4` para la app), más una issue de QA en el repo de la app. Todas son **sub-issues de su épica** en `Servia_Contexto`, y la épica se cierra sola cuando todas están cerradas. Todo llega solo al [tablero](https://github.com/orgs/akirasoftutl/projects/1), donde cada issue lleva su *Sprint* y su *Prioridad*; la pestaña *Mis issues* muestra lo de cada quien (detalle en [`tablero.md`](tablero.md)). Lo que existe hoy está en [`estado-del-proyecto.md`](estado-del-proyecto.md).
 
 ## Sprints
 
