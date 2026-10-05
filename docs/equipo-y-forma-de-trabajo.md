@@ -4,13 +4,10 @@
 
 | Integrante | GitHub | Rol |
 |---|---|---|
-| Jose Luis Uriel Zavala Zavala | `ZavalaUriel` | Product Owner |
-| Jonathan Brandon Gomez Deanda | `IDGS-803-23001507` | Desarrollo |
-| Adrianna Michelle Galvan Rodriguez | `IDGS-803-23001358` | Desarrollo |
-| Jose Osvaldo Muñoz Olivares | `Osvaldogms23` | Desarrollo |
-
-- **Scrum Master:** por definir.
-- La cuenta `IDGS-903-23001503` también es miembro de la organización; falta confirmar de quién es.
+| Jose Luis Uriel Zavala Zavala | `ZavalaUriel` | Product Owner/ Developer |
+| Jonathan Brandon Gomez Deanda | `IDGS-803-23001507` | Scrum Master/ Developer |
+| Adrianna Michelle Galvan Rodriguez | `IDGS-803-23001358` | Developer |
+| Jose Osvaldo Muñoz Olivares | `Osvaldogms23` | Developer |
 
 ## Repos
 
