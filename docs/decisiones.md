@@ -34,5 +34,4 @@ Decisiones del Product Owner que no se deducen del código. Antes de proponer al
 
 ## Pendientes
 
-- Elegir al **Scrum Master**.
 - Elegir el **sector** y su **catálogo de categorías** (D7). Hace falta antes de MVP-06, en el Sprint 1.
