@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas. Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
@@ -15,7 +15,7 @@ Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignacio
 Antes se llamaban `Servio_UI` y `AkiraSoft_BE`; GitHub redirige los nombres viejos.
 
 **Equipo en GitHub:**
-- Miembros: `ZavalaUriel` (PO), `IDGS-803-23001507` (Jonathan), `IDGS-803-23001358` (Adrianna), `Osvaldogms23` (Osvaldo) y `IDGS-903-23001503` (sin confirmar de quién es). Adrianna y Osvaldo aceptaron la invitación el 05/10/2026; no hay invitaciones pendientes.
+- Miembros: `ZavalaUriel` (PO), `IDGS-803-23001507` (Jonathan), `IDGS-803-23001358` (Adrianna), `Osvaldogms23` (Osvaldo) y `IDGS-903-23001503`. Adrianna y Osvaldo aceptaron la invitación el 05/10/2026; no hay invitaciones pendientes.
 - Adrianna y Osvaldo entraron con rol **admin** de la organización. Si deben ser solo miembros, cambiarlo en *People*.
 - Aún no existen los equipos `product-owner`, `scrum-master` y `desarrollo` (`scripts/crear-equipos.sh` del repo `.github`).
 
@@ -29,7 +29,7 @@ Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20
 |---|---|---|---|
 | P0 | `Servia_BE#20` | Crear el proyecto de Firebase — **Done**, PR #26 | ZavalaUriel |
 | P0 | `Servia_Contexto#5` | Elegir el sector y su catálogo de categorías (D7) | ZavalaUriel, Jonathan |
-| P0 | `Servia_Contexto#4` | Elegir al Scrum Master | ZavalaUriel, Jonathan |
+| P0 | `Servia_Contexto#4` | Elegir al Scrum Master — **decidido el 05/10/2026: Jonathan** | ZavalaUriel, Jonathan |
 | P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
 | P1 | `Servia_BE#17` | Proyecto base de NestJS — **Done**, PR #25 | ZavalaUriel |
 | P1 | `Servia_UI#3` | Proyecto base de la PWA — **Done**, PR #12 | ZavalaUriel |
@@ -56,7 +56,7 @@ Todas las QA son P2.
 |---|---|
 | Adrianna | `Servia_BE#23` y `Servia_UI#6`, `#7`, `#8` |
 | Osvaldo | `Servia_BE#21`, `#22` y `#24` |
-| Jonathan (provisional: puede pasar a ser Scrum Master) | `Servia_Movil#4` y `#5` |
+| Jonathan (Scrum Master; las de Flutter son provisionales) | `Servia_Movil#4` y `#5` |
 | ZavalaUriel | Las 5 de QA: `Servia_Movil#6`, `#7` y `Servia_UI#9`, `#10`, `#11` |
 
 ## Reparto de la API entre Adrianna y Osvaldo
@@ -72,7 +72,7 @@ Decidido por el PO el 04/10/2026 y asignado en GitHub el 05/10/2026, cuando los 
 | Persona | Sprint 0 | Sprint 1 |
 |---|---|---|
 | ZavalaUriel | BE#20, BE#17, UI#3, UI#4, Movil#2, wireframes de la app (compartido) y las 3 decisiones (compartidas): unos 12 puntos más decisiones | 5 QA: unos 5 puntos |
-| Jonathan | BE#19, Movil#1, wireframes de la app y decisiones (compartidos): unos 6 puntos más lo compartido | Movil#4 y #5: 6 puntos (+ Scrum Master si se confirma) |
+| Jonathan | BE#19, Movil#1, wireframes de la app y decisiones (compartidos): unos 6 puntos más lo compartido | Movil#4 y #5: 6 puntos (+ Scrum Master) |
 | Adrianna | UI#5 wireframes del panel: unos 2 puntos | BE#23, UI#6, #7, #8: 12 puntos |
 | Osvaldo | BE#18 integración continua de la API: unos 2 puntos | BE#21, #22, #24: 11 puntos |
 
@@ -99,8 +99,7 @@ Decidido por el PO el 04/10/2026 y asignado en GitHub el 05/10/2026, cuando los 
 
 ## Pendientes abiertos
 
-- Elegir **Scrum Master** (`Servia_Contexto#4`). Probablemente Jonathan; si se confirma, revisar si conserva las issues de Flutter.
+- Jonathan es el **Scrum Master** desde el 05/10/2026. Falta decidir si conserva las issues de Flutter (`Servia_Movil#1`, `#4` y `#5`) o pasan a otra persona.
 - Elegir **sector y categorías** (`Servia_Contexto#5`): bloquea MVP-06 en el Sprint 1.
-- Confirmar de quién es la cuenta `IDGS-903-23001503`. Tiene rol admin: fue la que invitó a Osvaldo el 29/09/2026.
 - Llenar *Estimate* en el tablero en la planeación.
 - Copiar la clave VAPID al `.env` de `Servia_UI` cuando llegue el push web (MVP-29). Está en la consola de Firebase, en *Cloud Messaging → Certificados push web*.
