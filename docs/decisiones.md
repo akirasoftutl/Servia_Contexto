@@ -12,7 +12,7 @@ Decisiones del Product Owner que no se deducen del código. Antes de proponer al
 | D4 | El cliente **retira una Pendiente** en cualquier momento antes de la cita y **cancela una Confirmada hasta 24 horas antes**. El negocio solo cancela Confirmadas, antes de la cita y con motivo; las Pendientes las rechaza. | Aprobada (el PO fijó las 24 h) | RN-49, RN-50 |
 | D5 | Una solicitud vence a las **2 horas o a la hora de inicio de la cita, lo que pase primero**. | Aprobada | RN-57, RN-58 |
 | D6 | Un servicio **solo se elimina si nunca tuvo reservas**; si tuvo, se desactiva. | Se mantiene | RN-23, RN-24 |
-| D7 | La **categoría es del negocio** y se elige de un **catálogo en la base de datos**. | **Pendiente:** elegir el sector y sus categorías | RN-10 |
+| D7 | La **categoría es del negocio** y se elige de un **catálogo en la base de datos**. | Aprobada | RN-10 |
 | D8 | La ubicación es la **dirección en texto**. Sin mapa en el MVP. | Se mantiene | RN-10 |
 | D9 | Avisos **dentro de la app** y **push** con Firebase Cloud Messaging. Sin correos en el MVP, salvo recuperar la contraseña. | Se mantiene | RN-60 |
 | D10 | El correo es único y **una cuenta es cliente o negocio, nunca los dos**. | Aprobada | RN-02, RN-09 |
@@ -31,7 +31,3 @@ Decisiones del Product Owner que no se deducen del código. Antes de proponer al
 | T7 | Ramas en los repos de código: **`main`** (entregable), **`dev`** (integración y QA, **rama por defecto**) y una rama **`feature/`**, **`fix/`** o **`chore/`** por issue, que sale de `dev` y regresa a `dev` con un PR. Al cierre de cada sprint, `dev` pasa a `main` con un PR, solo con lo que pasó QA. `Servia_Contexto` usa solo `main`. |
 | T8 | **Las issues viven en el repo donde se programan:** una issue = una rama = un PR. Cada historia del MVP se divide en una issue por repo (API, app del cliente, panel del negocio) más una issue de QA en el repo de la app. Las épicas, los registros de sprint y las tareas del PO viven en `Servia_Contexto`. Las issues explican qué hay que hacer, qué incluye, criterios, cómo probarlo y de qué dependen, con los comandos de Git plegados (2026-10-04). |
 | T9 | **Tablero (2026-10-04):** campo propio **Prioridad** (P0 Primero, P1 Después, P2 Al final) en lugar de *Priority*, que no se puede editar; campo **Sprint** con iteraciones semanales; la pestaña **Mis issues** va primero y **Sprint actual** muestra la semana en curso. Detalle: `docs/tablero.md`. |
-
-## Pendientes
-
-- Elegir el **sector** y su **catálogo de categorías** (D7). Hace falta antes de MVP-06, en el Sprint 1.
