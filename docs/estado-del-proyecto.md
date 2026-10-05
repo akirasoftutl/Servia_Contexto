@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna aceptó la invitación y ya tiene sus issues asignadas. Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
@@ -15,8 +15,9 @@ Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignacio
 Antes se llamaban `Servio_UI` y `AkiraSoft_BE`; GitHub redirige los nombres viejos.
 
 **Equipo en GitHub:**
-- Miembros: `ZavalaUriel` (PO), `IDGS-803-23001507` (Jonathan) y `IDGS-903-23001503` (sin confirmar de quién es).
-- Con invitación pendiente: `IDGS-803-23001358` (Adrianna) y `Osvaldogms23` (Osvaldo). No se les pueden asignar issues hasta que acepten en https://github.com/orgs/akirasoftutl/invitation (botón *Join akirasoftutl*). Los dos están invitados con rol **admin** de la organización; si deben ser solo miembros, cambiarlo en *People → Invitations*.
+- Miembros: `ZavalaUriel` (PO), `IDGS-803-23001507` (Jonathan), `IDGS-803-23001358` (Adrianna, aceptó el 05/10/2026) y `IDGS-903-23001503` (sin confirmar de quién es).
+- Con invitación pendiente: `Osvaldogms23` (Osvaldo). No se le pueden asignar issues hasta que acepte en https://github.com/orgs/akirasoftutl/invitation (botón *Join akirasoftutl*).
+- Adrianna entró con rol **admin** de la organización y Osvaldo está invitado con el mismo rol. Si deben ser solo miembros, cambiarlo en *People* (Adrianna) y en *People → Invitations* (Osvaldo).
 - Aún no existen los equipos `product-owner`, `scrum-master` y `desarrollo` (`scripts/crear-equipos.sh` del repo `.github`).
 
 **Restricción del plan Free:** `main` y `dev` no se pueden proteger porque los repos son privados. No subir directo a esas ramas es un acuerdo del equipo.
@@ -34,7 +35,7 @@ Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20
 | P1 | `Servia_BE#17` | Proyecto base de NestJS — **Done**, PR #25 | ZavalaUriel |
 | P1 | `Servia_UI#3` | Proyecto base de la PWA — **Done**, PR #12 | ZavalaUriel |
 | P1 | `Servia_Movil#1` | Proyecto base de Flutter | Jonathan (provisional) |
-| P1 | `Servia_UI#5` | Wireframes del panel del negocio | ZavalaUriel, Jonathan → **pasa a Adrianna** (ver *Asignaciones pendientes*) |
+| P1 | `Servia_UI#5` | Wireframes del panel del negocio | Adrianna |
 | P1 | `Servia_Movil#3` | Wireframes de la app del cliente | ZavalaUriel, Jonathan |
 | P1 | `Servia_Contexto#9` | Configurar el tablero (campos y pestañas ya hechos; faltan *Estimate* y cerrar la issue) | ZavalaUriel, Jonathan |
 | P2 | `Servia_BE#18` | Integración continua de la API | ZavalaUriel → **pasa a Osvaldo** (ver *Asignaciones pendientes*) |
@@ -54,41 +55,31 @@ Todas las QA son P2.
 
 | Responsable | Issues del Sprint 1 |
 |---|---|
-| Adrianna (pendiente de aceptar la invitación) | `Servia_BE#23` y `Servia_UI#6`, `#7`, `#8` |
+| Adrianna | `Servia_BE#23` y `Servia_UI#6`, `#7`, `#8` |
 | Osvaldo (pendiente de aceptar la invitación) | `Servia_BE#21`, `#22` y `#24` |
 | Jonathan (provisional: puede pasar a ser Scrum Master) | `Servia_Movil#4` y `#5` |
 | ZavalaUriel | Las 5 de QA: `Servia_Movil#6`, `#7` y `Servia_UI#9`, `#10`, `#11` |
 
 ## Asignaciones pendientes
 
-Decididas por el PO el 04/10/2026. **No se pudieron asignar en GitHub porque Adrianna y Osvaldo todavía no aceptan la invitación a la organización.** En cuanto acepten, asígnalas (y quita a quien las tenga provisionalmente):
+Decididas por el PO el 04/10/2026. Las de Adrianna (`Servia_UI#5`, `#6`, `#7`, `#8` y `Servia_BE#23`) ya se asignaron el 05/10/2026. **Faltan las de Osvaldo, porque todavía no acepta la invitación a la organización.** En cuanto acepte, asígnalas (y quita a quien las tenga provisionalmente):
 
 | Issue | Para | Motivo |
 |---|---|---|
-| `Servia_UI#5` Wireframes del panel del negocio | Adrianna (`IDGS-803-23001358`) | Ella va a programar esas páginas. Quitar a ZavalaUriel y Jonathan. |
-| `Servia_UI#6` MVP-02 Registro de negocio (panel) | Adrianna | Paquete del panel del negocio. |
-| `Servia_UI#7` MVP-03 Sesión (panel) | Adrianna | Paquete del panel; usa su propia API (`BE#23`). |
-| `Servia_UI#8` MVP-06 Perfil del negocio (panel) | Adrianna | Paquete del panel. |
-| `Servia_BE#23` MVP-03 Sesión y permisos (API) | Adrianna | Así hace las dos mitades del login del negocio y no depende de Osvaldo para empezar. |
 | `Servia_BE#18` Integración continua de la API | Osvaldo (`Osvaldogms23`) | Es el repo donde va a trabajar. Quitar a ZavalaUriel. |
 | `Servia_BE#21` MVP-01 Registro de cliente (API) | Osvaldo | Cadena de registro: #21 → #22 → #24. |
 | `Servia_BE#22` MVP-02 Registro de negocio (API) | Osvaldo | Reusa las validaciones de #21. |
 | `Servia_BE#24` MVP-06 Perfil del negocio (API) | Osvaldo | Usa el negocio que crea #22. |
 
-Comprobar si ya aceptaron y asignar:
+Comprobar si ya aceptó y asignar:
 ```bash
-gh api orgs/akirasoftutl/invitations --jq '[.[].login]'      # si ya no aparecen, ya son miembros
-gh issue edit 5  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358 --remove-assignee ZavalaUriel,IDGS-803-23001507
-gh issue edit 6  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358
-gh issue edit 7  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358
-gh issue edit 8  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358
-gh issue edit 23 -R akirasoftutl/Servia_BE --add-assignee IDGS-803-23001358
+gh api orgs/akirasoftutl/invitations --jq '[.[].login]'      # si ya no aparece, ya es miembro
 gh issue edit 18 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23 --remove-assignee ZavalaUriel
 gh issue edit 21 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23
 gh issue edit 22 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23
 gh issue edit 24 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23
 ```
-Después de asignarlas, mueve estas filas a las tablas de arriba y borra esta sección.
+Después de asignarlas, actualiza las tablas de arriba (Osvaldo en `Servia_BE#18` y quita el aviso de invitación pendiente) y borra esta sección.
 
 **Para que Adrianna y Osvaldo no choquen en la API:**
 - Registro (Osvaldo) y sesión (Adrianna) van en archivos distintos dentro del módulo `auth`, por ejemplo `auth/registro…` y `auth/sesion…`.
@@ -129,6 +120,6 @@ Después de asignarlas, mueve estas filas a las tablas de arriba y borra esta se
 - Elegir **Scrum Master** (`Servia_Contexto#4`). Probablemente Jonathan; si se confirma, revisar si conserva las issues de Flutter.
 - Elegir **sector y categorías** (`Servia_Contexto#5`): bloquea MVP-06 en el Sprint 1.
 - Confirmar de quién es la cuenta `IDGS-903-23001503`.
-- Que Adrianna y Osvaldo acepten la invitación, y aplicar las *Asignaciones pendientes*.
+- Que Osvaldo acepte la invitación, y aplicar las *Asignaciones pendientes* que quedan.
 - Llenar *Estimate* en el tablero en la planeación.
 - Copiar la clave VAPID al `.env` de `Servia_UI` cuando llegue el push web (MVP-29). Está en la consola de Firebase, en *Cloud Messaging → Certificados push web*.
