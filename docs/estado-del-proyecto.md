@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0. Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones actualizadas el mismo día). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
@@ -32,14 +32,14 @@ Registro: `Servia_Contexto#3`. Todas las tareas están en *Ready*.
 | P0 | `Servia_Contexto#4` | Elegir al Scrum Master | ZavalaUriel, Jonathan |
 | P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
 | P1 | `Servia_BE#17` | Proyecto base de NestJS | ZavalaUriel |
-| P1 | `Servia_UI#3` | Proyecto base de la PWA | — |
-| P1 | `Servia_Movil#1` | Proyecto base de Flutter | — |
-| P1 | `Servia_UI#5` | Wireframes del panel del negocio | ZavalaUriel, Jonathan |
+| P1 | `Servia_UI#3` | Proyecto base de la PWA | ZavalaUriel |
+| P1 | `Servia_Movil#1` | Proyecto base de Flutter | Jonathan (provisional) |
+| P1 | `Servia_UI#5` | Wireframes del panel del negocio | ZavalaUriel, Jonathan → **pasa a Adrianna** (ver *Asignaciones pendientes*) |
 | P1 | `Servia_Movil#3` | Wireframes de la app del cliente | ZavalaUriel, Jonathan |
 | P1 | `Servia_Contexto#9` | Configurar el tablero (campos y pestañas ya hechos; faltan *Estimate* y cerrar la issue) | ZavalaUriel, Jonathan |
-| P2 | `Servia_BE#18` | Integración continua de la API | ZavalaUriel |
-| P2 | `Servia_UI#4` | Integración continua del panel | — |
-| P2 | `Servia_Movil#2` | Integración continua de la app | — |
+| P2 | `Servia_BE#18` | Integración continua de la API | ZavalaUriel → **pasa a Osvaldo** (ver *Asignaciones pendientes*) |
+| P2 | `Servia_UI#4` | Integración continua del panel | ZavalaUriel |
+| P2 | `Servia_Movil#2` | Integración continua de la app | ZavalaUriel |
 
 ## Sprint 1 (12/10 – 17/10): ya creado, en *Backlog*
 
@@ -50,7 +50,58 @@ Registro: `Servia_Contexto#3`. Todas las tareas están en *Ready*.
 | MVP-03 Iniciar y cerrar sesión | #23 (P0) | #5 (P1) | #7 (P1) | `Servia_Movil#7`, `Servia_UI#10` |
 | MVP-06 Perfil del negocio | #24 (P1) | — | #8 (P1) | `Servia_UI#11` |
 
-Todas las QA son P2 y ninguna issue del Sprint 1 tiene responsable todavía.
+Todas las QA son P2.
+
+| Responsable | Issues del Sprint 1 |
+|---|---|
+| Adrianna (pendiente de aceptar la invitación) | `Servia_BE#23` y `Servia_UI#6`, `#7`, `#8` |
+| Osvaldo (pendiente de aceptar la invitación) | `Servia_BE#21`, `#22` y `#24` |
+| Jonathan (provisional: puede pasar a ser Scrum Master) | `Servia_Movil#4` y `#5` |
+| ZavalaUriel | Las 5 de QA: `Servia_Movil#6`, `#7` y `Servia_UI#9`, `#10`, `#11` |
+
+## Asignaciones pendientes
+
+Decididas por el PO el 04/10/2026. **No se pudieron asignar en GitHub porque Adrianna y Osvaldo todavía no aceptan la invitación a la organización.** En cuanto acepten, asígnalas (y quita a quien las tenga provisionalmente):
+
+| Issue | Para | Motivo |
+|---|---|---|
+| `Servia_UI#5` Wireframes del panel del negocio | Adrianna (`IDGS-803-23001358`) | Ella va a programar esas páginas. Quitar a ZavalaUriel y Jonathan. |
+| `Servia_UI#6` MVP-02 Registro de negocio (panel) | Adrianna | Paquete del panel del negocio. |
+| `Servia_UI#7` MVP-03 Sesión (panel) | Adrianna | Paquete del panel; usa su propia API (`BE#23`). |
+| `Servia_UI#8` MVP-06 Perfil del negocio (panel) | Adrianna | Paquete del panel. |
+| `Servia_BE#23` MVP-03 Sesión y permisos (API) | Adrianna | Así hace las dos mitades del login del negocio y no depende de Osvaldo para empezar. |
+| `Servia_BE#18` Integración continua de la API | Osvaldo (`Osvaldogms23`) | Es el repo donde va a trabajar. Quitar a ZavalaUriel. |
+| `Servia_BE#21` MVP-01 Registro de cliente (API) | Osvaldo | Cadena de registro: #21 → #22 → #24. |
+| `Servia_BE#22` MVP-02 Registro de negocio (API) | Osvaldo | Reusa las validaciones de #21. |
+| `Servia_BE#24` MVP-06 Perfil del negocio (API) | Osvaldo | Usa el negocio que crea #22. |
+
+Comprobar si ya aceptaron y asignar:
+```bash
+gh api orgs/akirasoftutl/invitations --jq '[.[].login]'      # si ya no aparecen, ya son miembros
+gh issue edit 5  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358 --remove-assignee ZavalaUriel,IDGS-803-23001507
+gh issue edit 6  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358
+gh issue edit 7  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358
+gh issue edit 8  -R akirasoftutl/Servia_UI --add-assignee IDGS-803-23001358
+gh issue edit 23 -R akirasoftutl/Servia_BE --add-assignee IDGS-803-23001358
+gh issue edit 18 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23 --remove-assignee ZavalaUriel
+gh issue edit 21 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23
+gh issue edit 22 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23
+gh issue edit 24 -R akirasoftutl/Servia_BE --add-assignee Osvaldogms23
+```
+Después de asignarlas, mueve estas filas a las tablas de arriba y borra esta sección.
+
+**Para que Adrianna y Osvaldo no choquen en la API:**
+- Registro (Osvaldo) y sesión (Adrianna) van en archivos distintos dentro del módulo `auth`, por ejemplo `auth/registro…` y `auth/sesion…`.
+- Orden: Adrianna empieza por `BE#23` (solo depende del proyecto base); Osvaldo hace `BE#21` y luego `BE#22`; `BE#24` va al final porque necesita `#22` y `#23`.
+
+**Carga por persona con este plan:**
+
+| Persona | Sprint 0 | Sprint 1 |
+|---|---|---|
+| ZavalaUriel | BE#20, BE#17, UI#3, UI#4, Movil#2, wireframes de la app (compartido) y las 3 decisiones (compartidas): unos 12 puntos más decisiones | 5 QA: unos 5 puntos |
+| Jonathan | BE#19, Movil#1, wireframes de la app y decisiones (compartidos): unos 6 puntos más lo compartido | Movil#4 y #5: 6 puntos (+ Scrum Master si se confirma) |
+| Adrianna | UI#5 wireframes del panel: unos 2 puntos | BE#23, UI#6, #7, #8: 12 puntos |
+| Osvaldo | BE#18 integración continua de la API: unos 2 puntos | BE#21, #22, #24: 11 puntos |
 
 ## Épicas
 
@@ -68,8 +119,8 @@ Todas las QA son P2 y ninguna issue del Sprint 1 tiene responsable todavía.
 
 ## Pendientes abiertos
 
-- Elegir **Scrum Master** (`Servia_Contexto#4`).
+- Elegir **Scrum Master** (`Servia_Contexto#4`). Probablemente Jonathan; si se confirma, revisar si conserva las issues de Flutter.
 - Elegir **sector y categorías** (`Servia_Contexto#5`): bloquea MVP-06 en el Sprint 1.
 - Confirmar de quién es la cuenta `IDGS-903-23001503`.
-- Que Adrianna y Osvaldo acepten la invitación, y asignarles issues.
+- Que Adrianna y Osvaldo acepten la invitación, y aplicar las *Asignaciones pendientes*.
 - Llenar *Estimate* en el tablero en la planeación.
