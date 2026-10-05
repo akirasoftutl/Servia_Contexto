@@ -9,7 +9,7 @@ Lee esto antes de trabajar en cualquier repo de Servia. Aplica a cualquier agent
 - Solo la API escribe en Firestore. Las reglas de negocio viven en la API.
 - El MVP son **29 historias (MVP-01 a MVP-29)**. Lo demás está fuera del MVP por ahora.
 - Sprints de una semana (lunes a sábado). Sprint 0: 05/10/2026. Entrega: finales de noviembre de 2026.
-- Product Owner: Jose Luis Uriel Zavala Zavala (`ZavalaUriel`). Scrum Master: por definir.
+- Product Owner: Jose Luis Uriel Zavala Zavala (`ZavalaUriel`). Scrum Master: Jonathan Brandon Gomez Deanda (`IDGS-23001507`).
 
 ## Dónde está cada cosa
 
