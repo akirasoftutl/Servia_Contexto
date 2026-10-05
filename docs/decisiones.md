@@ -30,6 +30,7 @@ Decisiones del Product Owner que no se deducen del código. Antes de proponer al
 | T6 | Repos: `Servia_BE` (API), `Servia_UI` (PWA del negocio), `Servia_Movil` (Flutter del cliente) y `Servia_Contexto` (este repo: documentación, épicas, registros de sprint y contexto para agentes). |
 | T7 | Ramas en los repos de código: **`main`** (entregable), **`dev`** (integración y QA, **rama por defecto**) y una rama **`feature/`**, **`fix/`** o **`chore/`** por issue, que sale de `dev` y regresa a `dev` con un PR. Al cierre de cada sprint, `dev` pasa a `main` con un PR, solo con lo que pasó QA. `Servia_Contexto` usa solo `main`. |
 | T8 | **Las issues viven en el repo donde se programan:** una issue = una rama = un PR. Cada historia del MVP se divide en una issue por repo (API, app del cliente, panel del negocio) más una issue de QA en el repo de la app. Las épicas, los registros de sprint y las tareas del PO viven en `Servia_Contexto`. Las issues explican qué hay que hacer, qué incluye, criterios, cómo probarlo y de qué dependen, con los comandos de Git plegados (2026-10-04). |
+| T9 | **Tablero (2026-10-04):** campo propio **Prioridad** (P0 Primero, P1 Después, P2 Al final) en lugar de *Priority*, que no se puede editar; campo **Sprint** con iteraciones semanales; la pestaña **Mis issues** va primero y **Sprint actual** muestra la semana en curso. Detalle: `docs/tablero.md`. |
 
 ## Pendientes
 

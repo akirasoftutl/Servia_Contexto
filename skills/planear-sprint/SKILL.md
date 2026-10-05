@@ -32,7 +32,11 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    …
 
    ### Historias comprometidas
-   - MVP-06 Registrar y editar el perfil del negocio (5 pts): akirasoftutl/Servia_BE#24, akirasoftutl/Servia_UI#8, QA akirasoftutl/Servia_UI#11
+   **MVP-06 Registrar y editar el perfil del negocio** (5 pts)
+   - [ ] akirasoftutl/Servia_BE#24
+   - [ ] akirasoftutl/Servia_UI#8
+   - [ ] akirasoftutl/Servia_UI#11
+   (GitHub muestra el título de cada issue junto a la referencia: no lo escribas otra vez.)
 
    ### Impedimentos
    -
@@ -60,7 +64,9 @@ En `docs/` de Servia_Contexto (desde esta skill: `../../docs/`; desde un repo de
    ```bash
    gh issue create -R akirasoftutl/Servia_Contexto --title "[Sprint] Sprint N (dd/mm - dd/mm)" --label "tipo: sprint" --body-file <archivo>
    ```
-6. **Crea las issues de las historias** que aún no existan con la skill `historia-a-issue` (una por repo más QA, ligadas a su épica). En el tablero se pasan a *Ready* y se les asigna la *Iteration* del sprint. El registro de sprint no lleva rama.
+6. **Crea las issues de las historias** que aún no existan con la skill `historia-a-issue` (una por repo más QA, ligadas a su épica).
+7. **Prepara el tablero** con los comandos de `docs/tablero.md`: las issues comprometidas pasan a **Ready** con su **Sprint** y su **Prioridad**; el registro del sprint lleva solo su *Sprint*. Las que no se terminaron el sprint anterior se mueven al nuevo *Sprint*. Liga las issues comprometidas como sub-issues del registro.
+8. **Actualiza `docs/estado-del-proyecto.md`** con el sprint nuevo (skill `actualizar-contexto`). El registro de sprint no lleva rama.
 
 ## Cierre del sprint (sábado)
 
@@ -72,4 +78,5 @@ Si piden cerrar el sprint:
    gh pr create -R akirasoftutl/<repo> --base main --head dev --title "chore: liberar el Sprint N" --body "Historias: MVP-… . QA aprobado. Registro: akirasoftutl/Servia_Contexto#<num>"
    ```
    Si en `dev` hay algo que no pasó QA, primero se corrige con una rama `fix/…` o se revierte, y después se abre este PR.
-3. Si cambió el plan, ajusta la tabla *Plan de sprints* de `mvp.md` con la skill `actualizar-contexto`.
+3. Mueve en el tablero al siguiente *Sprint* lo que no se terminó (`docs/tablero.md`).
+4. Con la skill `actualizar-contexto`, actualiza `docs/estado-del-proyecto.md` (qué se cerró, qué pasa al siguiente sprint) y, si cambió el plan, la tabla *Plan de sprints* de `mvp.md`.

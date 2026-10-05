@@ -68,7 +68,12 @@ No cambies el sentido de los criterios de `mvp.md`. Si algo no cuadra con `docs/
    gh api -X POST repos/akirasoftutl/Servia_Contexto/issues/<num_epica>/sub_issues -F sub_issue_id=$HIJA_ID
    ```
    La épica se cierra sola cuando todas sus sub-issues estén cerradas (workflow `cerrar-padres.yml` del repo `.github`).
-7. **Reporta** los enlaces con la rama de cada issue. Recuerda que en el tablero se llenan *Iteration* y *Estimate*.
+7. **Llena el tablero** de cada issue creada, con los IDs y comandos de `docs/tablero.md`:
+   - **Sprint:** el de la tabla *Plan de sprints* de `mvp.md`.
+   - **Prioridad:** **P0** la issue de la API (desbloquea a las apps), **P1** las de las apps, **P2** las de QA. Ajusta si la historia es urgente o depende de otra.
+   - **Status:** *Backlog*; pasa a *Ready* en la planeación de su sprint.
+   Si la issue todavía no llega al tablero, agrégala con `gh project item-add 1 --owner akirasoftutl --url <url>`.
+8. **Reporta** los enlaces con la rama, el sprint y la prioridad de cada issue, y actualiza `docs/estado-del-proyecto.md` (skill `actualizar-contexto`).
 
 ## No hagas
 

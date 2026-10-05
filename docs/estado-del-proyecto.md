@@ -1,0 +1,75 @@
+# Estado del proyecto
+
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0. Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+
+## Organización y repos
+
+| Repo | Visibilidad | Rama por defecto | Ramas fijas | Contenido hoy |
+|---|---|---|---|---|
+| `Servia_BE` | Privado | `dev` | `main`, `dev` | Solo `README.md`. El proyecto base es la issue #17. |
+| `Servia_UI` | Privado | `dev` | `main`, `dev` | Solo `README.md`. El proyecto base es la issue #3. |
+| `Servia_Movil` | Privado | `dev` | `main`, `dev` | Solo `README.md`. El proyecto base es la issue #1. |
+| `Servia_Contexto` | Privado | `main` | `main` | Este repo. |
+| `.github` | Público | `main` | `main` | Plantillas de issues, etiquetas, guía de Scrum y 3 workflows: *Agregar issues al tablero*, *Sincronizar etiquetas* y *Cerrar historias y épicas terminadas*. |
+
+Antes se llamaban `Servio_UI` y `AkiraSoft_BE`; GitHub redirige los nombres viejos.
+
+**Equipo en GitHub:**
+- Miembros: `ZavalaUriel` (PO), `IDGS-803-23001507` (Jonathan) y `IDGS-903-23001503` (sin confirmar de quién es).
+- Con invitación pendiente: `IDGS-803-23001358` (Adrianna) y `Osvaldogms23` (Osvaldo). No se les pueden asignar issues hasta que acepten.
+- Aún no existen los equipos `product-owner`, `scrum-master` y `desarrollo` (`scripts/crear-equipos.sh` del repo `.github`).
+
+**Restricción del plan Free:** `main` y `dev` no se pueden proteger porque los repos son privados. No subir directo a esas ramas es un acuerdo del equipo.
+
+## Sprint 0 (05/10 – 10/10): trabajo técnico
+
+Registro: `Servia_Contexto#3`. Todas las tareas están en *Ready*.
+
+| Prioridad | Issue | Tarea | Responsable |
+|---|---|---|---|
+| P0 | `Servia_BE#20` | Crear el proyecto de Firebase | ZavalaUriel |
+| P0 | `Servia_Contexto#5` | Elegir el sector y su catálogo de categorías (D7) | ZavalaUriel, Jonathan |
+| P0 | `Servia_Contexto#4` | Elegir al Scrum Master | ZavalaUriel, Jonathan |
+| P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
+| P1 | `Servia_BE#17` | Proyecto base de NestJS | ZavalaUriel |
+| P1 | `Servia_UI#3` | Proyecto base de la PWA | — |
+| P1 | `Servia_Movil#1` | Proyecto base de Flutter | — |
+| P1 | `Servia_UI#5` | Wireframes del panel del negocio | ZavalaUriel, Jonathan |
+| P1 | `Servia_Movil#3` | Wireframes de la app del cliente | ZavalaUriel, Jonathan |
+| P1 | `Servia_Contexto#9` | Configurar el tablero (campos y pestañas ya hechos; faltan *Estimate* y cerrar la issue) | ZavalaUriel, Jonathan |
+| P2 | `Servia_BE#18` | Integración continua de la API | ZavalaUriel |
+| P2 | `Servia_UI#4` | Integración continua del panel | — |
+| P2 | `Servia_Movil#2` | Integración continua de la app | — |
+
+## Sprint 1 (12/10 – 17/10): ya creado, en *Backlog*
+
+| Historia | API (`Servia_BE`) | App del cliente (`Servia_Movil`) | Panel del negocio (`Servia_UI`) | QA |
+|---|---|---|---|---|
+| MVP-01 Registro de cliente | #21 (P0) | #4 (P1) | — | `Servia_Movil#6` |
+| MVP-02 Registro de negocio | #22 (P0) | — | #6 (P1) | `Servia_UI#9` |
+| MVP-03 Iniciar y cerrar sesión | #23 (P0) | #5 (P1) | #7 (P1) | `Servia_Movil#7`, `Servia_UI#10` |
+| MVP-06 Perfil del negocio | #24 (P1) | — | #8 (P1) | `Servia_UI#11` |
+
+Todas las QA son P2 y ninguna issue del Sprint 1 tiene responsable todavía.
+
+## Épicas
+
+| Épica | Issue | Sub-issues hoy |
+|---|---|---|
+| E1. Cuentas y acceso | `Servia_Contexto#10` | Las 11 de MVP-01, 02 y 03 (historias por repo y QA) |
+| E2. Perfil y servicios del negocio | `Servia_Contexto#14` | Las 3 de MVP-06 |
+| E3 a E7 | No existen todavía | Se crean en la planeación del sprint que las necesite (skill `historia-a-issue`) |
+
+## Historial de reorganizaciones (para no repetirlas)
+
+- Las historias se crearon primero en `Servia_Contexto` con tareas aparte en cada repo. El PO pidió que vivieran en el repo donde se programan (decisión T8): se cerraron `Servia_Contexto#11`, `#12`, `#13` y `#15` y se reemplazaron por las de la tabla del Sprint 1.
+- Las tareas de modelo de datos, Firebase y wireframes se movieron de `Servia_Contexto` a los repos de código (`Servia_BE#19`, `#20`, `Servia_Movil#3`), y se creó `Servia_UI#5`.
+- Se cerró `Servia_BE#14` (una épica de prueba).
+
+## Pendientes abiertos
+
+- Elegir **Scrum Master** (`Servia_Contexto#4`).
+- Elegir **sector y categorías** (`Servia_Contexto#5`): bloquea MVP-06 en el Sprint 1.
+- Confirmar de quién es la cuenta `IDGS-903-23001503`.
+- Que Adrianna y Osvaldo acepten la invitación, y asignarles issues.
+- Llenar *Estimate* en el tablero en la planeación.

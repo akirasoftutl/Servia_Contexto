@@ -18,6 +18,7 @@ Desde esta skill, la raíz del repo es `../../`.
 | Alcance del MVP (entra o sale una historia) | `docs/mvp.md` (historia, *Fuera del MVP*, totales de épicas y puntos) | `docs/producto.md` (tabla de épicas), `docs/historias-de-usuario.md` (columna *Motivo del cambio*) |
 | Plan de sprints | `docs/mvp.md` (*Plan de sprints*) | `docs/equipo-y-forma-de-trabajo.md` (tabla de sprints) |
 | Arquitectura o modelo de datos | `docs/arquitectura.md` | `docs/glosario.md` (nombres en código), `docs/decisiones.md` si es una decisión técnica |
+| Issues creadas, cerradas o movidas de sprint; cierre de sprint | `docs/estado-del-proyecto.md` | `docs/tablero.md` si cambian campos o pestañas |
 | Equipo, roles o repos | `docs/equipo-y-forma-de-trabajo.md` | `AGENTS.md` (las 6 líneas del proyecto), `docs/decisiones.md` (*Pendientes*) |
 
 ## Pasos
