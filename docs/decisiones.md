@@ -12,7 +12,7 @@ Decisiones del Product Owner que no se deducen del código. Antes de proponer al
 | D4 | El cliente **retira una Pendiente** en cualquier momento antes de la cita y **cancela una Confirmada hasta 24 horas antes**. El negocio solo cancela Confirmadas, antes de la cita y con motivo; las Pendientes las rechaza. | Aprobada (el PO fijó las 24 h) | RN-49, RN-50 |
 | D5 | Una solicitud vence a las **2 horas o a la hora de inicio de la cita, lo que pase primero**. | Aprobada | RN-57, RN-58 |
 | D6 | Un servicio **solo se elimina si nunca tuvo reservas**; si tuvo, se desactiva. | Se mantiene | RN-23, RN-24 |
-| D7 | La **categoría es del negocio** y se elige de un **catálogo en la base de datos**. | Aprobada | RN-10 |
+| D7 | La **categoría es del negocio** y se elige de un **catálogo en la base de datos**. Sector: **Belleza y Bienestar Lifestyle**, con 5 categorías (catálogo en `docs/producto.md`). | Aprobada (el PO aprobó el sector el 06/10/2026) | RN-10 |
 | D8 | La ubicación es la **dirección en texto**. Sin mapa en el MVP. | Se mantiene | RN-10 |
 | D9 | Avisos **dentro de la app** y **push** con Firebase Cloud Messaging. Sin correos en el MVP, salvo recuperar la contraseña. | Se mantiene | RN-60 |
 | D10 | El correo es único y **una cuenta es cliente o negocio, nunca los dos**. | Aprobada | RN-02, RN-09 |

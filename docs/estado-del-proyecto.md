@@ -28,7 +28,7 @@ Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20
 | Prioridad | Issue | Tarea | Responsable |
 |---|---|---|---|
 | P0 | `Servia_BE#20` | Crear el proyecto de Firebase — **Done**, PR #26 | ZavalaUriel |
-| P0 | `Servia_Contexto#5` | Elegir el sector y su catálogo de categorías (D7) | ZavalaUriel, Jonathan |
+| P0 | `Servia_Contexto#5` | Elegir el sector y su catálogo de categorías (D7) — **Done**: Belleza y Bienestar Lifestyle, aprobado por el PO el 06/10/2026 | ZavalaUriel, Jonathan |
 | P0 | `Servia_Contexto#4` | Elegir al Scrum Master — **decidido el 05/10/2026: Jonathan** | ZavalaUriel, Jonathan |
 | P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
 | P1 | `Servia_BE#17` | Proyecto base de NestJS — **Done**, PR #25 | ZavalaUriel |
@@ -99,6 +99,6 @@ Decidido por el PO el 04/10/2026 y asignado en GitHub el 05/10/2026, cuando los 
 
 ## Pendientes abiertos
 
-- Elegir **sector y categorías** (`Servia_Contexto#5`): bloquea MVP-06 en el Sprint 1.
+- Definir si el negocio elige una de las **5 categorías** o una de las **subcategorías** del catálogo (`docs/producto.md`). `docs/arquitectura.md` solo tiene `categorias/{id}` con `nombre` y `orden`. Afecta al modelo de datos (`Servia_BE#19`) y a MVP-06.
 - Llenar *Estimate* en el tablero en la planeación.
 - Copiar la clave VAPID al `.env` de `Servia_UI` cuando llegue el push web (MVP-29). Está en la consola de Firebase, en *Cloud Messaging → Certificados push web*.
