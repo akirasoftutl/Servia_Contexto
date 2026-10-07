@@ -30,7 +30,7 @@ flowchart LR
   1. Una tarea programada (`@nestjs/schedule`) que cada minuto pasa a *Rechazada por vencimiento* las Pendientes vencidas y avisa al cliente.
   2. Si el hosting apaga el servidor y la tarea se retrasa, la API trata como vencida cualquier Pendiente con `venceEn` en el pasado al leerla o al intentar aceptarla.
 - **Precio y duración congelados.** La reserva guarda una copia del nombre, precio y duración del servicio al momento de reservar (MVP-09).
-- **Búsqueda (MVP-14).** Firestore no busca por texto. Cada negocio guarda `palabrasClave`: su nombre y los nombres de sus servicios activos, en minúsculas y sin acentos. Se consulta con `array-contains`.
+- **Búsqueda (MVP-14).** Firestore no busca por texto. Cada negocio guarda `palabrasClave`: su nombre y los nombres de sus servicios activos, en minúsculas y sin acentos. Se consulta con `array-contains` junto con `visible == true`.
 - **Push.** La API guarda los tokens de FCM de cada usuario y manda el aviso cuando cambia el estado de una reserva. En iPhone, el push web de la PWA solo llega si está instalada en la pantalla de inicio (iOS 16.4 o posterior).
 - **Fechas.** Se guardan en UTC y se muestran en la zona horaria de México (`America/Mexico_City`).
 
@@ -84,20 +84,38 @@ Para agregar una pantalla: crear la página en `src/paginas`, agregarla a `rutas
 
 Todavía sin proyecto base (`Servia_Movil#1`). La app Android ya está registrada en Firebase con el paquete `com.akirasoft.servia`: al crear el proyecto se conecta con `flutterfire configure --project=servia-akirasoft --platforms=android`, eligiendo esa app en lugar de crear otra.
 
-## Modelo de datos (borrador para el Sprint 0)
+## Modelo de datos
 
-Propuesta inicial. Se confirma en el Sprint 0 y, cuando cambie, se actualiza aquí.
+Definido en `Servia_BE#19` y ajustado por el PO el 07/10/2026 en el PR `Servia_BE#27` (en revisión de Jonathan). El detalle completo (tipos, ejemplos, consultas, índices y reglas de seguridad) está en `Servia_BE/docs/modelo-de-datos.md`, junto con `firestore.rules`, `firestore.indexes.json` y `firebase.json`. Si cambia, se actualiza allá y aquí.
 
 | Colección | Campos principales |
 |---|---|
-| `usuarios/{uid}` | `tipo` (cliente/negocio), `nombre`, `correo`, `telefono`, `activo`, `creadoEn` |
-| `usuarios/{uid}/tokens/{token}` | `plataforma` (android/ios/web), `creadoEn` |
-| `categorias/{id}` | `nombre`, `orden` (catálogo del sector, D7) |
-| `negocios/{id}` | `uidDueno`, `nombre`, `descripcion`, `categoriaId`, `telefono`, `correoContacto`, `direccion`, `perfilCompleto`, `aceptaReservas`, `tieneHorario`, `serviciosActivos`, `palabrasClave[]` |
+| `usuarios/{uid}` | `tipo` (cliente/negocio), `nombre`, `correo`, `telefono`, `activo`, `creadoEn`, `actualizadoEn` |
+| `usuarios/{uid}/tokens/{token}` | `token`, `plataforma` (android/ios/web), `activo`, `creadoEn` |
+| `categorias/{id}` | `nombre`, `orden`, `activo` (catálogo del sector, D7) |
+| `negocios/{uid del dueño}` | `uidDueno`, `nombre`, `descripcion`, `categoriaId`, `telefono`, `correoContacto`, `direccion`, `zonaHoraria`, `activo`, `perfilCompleto`, `visible`, `aceptaReservas`, `tieneHorario`, `serviciosActivos`, `palabrasClave[]` |
 | `negocios/{id}/servicios/{id}` | `nombre`, `descripcion`, `precio`, `duracionMin`, `activo`, `tuvoReservas` |
 | `negocios/{id}/horario/semana` | Un campo por día: `{ abre: "09:00", cierra: "18:00" }` o `null` si es de descanso |
-| `negocios/{id}/bloqueos/{id}` | `inicio`, `fin`, `motivo` |
-| `reservas/{id}` | `folio`, `clienteUid`, `negocioId`, `servicio { id, nombre, precio, duracionMin }`, `inicio`, `fin`, `estado`, `observaciones`, `motivo`, `venceEn`, `creadaEn`, `actualizadaEn` |
+| `negocios/{id}/bloqueos/{id}` | `inicio`, `fin`, `motivo`, `activo` |
+| `reservas/{id}` | `folio`, `clienteUid`, `negocioId`, `servicio { id, nombre, precio, duracionMin }`, `inicio`, `fin`, `estado`, `observaciones`, `motivo`, `venceEn`, `canceladaPor`, `canceladaEn`, `creadaEn`, `actualizadaEn` |
 | `notificaciones/{id}` | `uid`, `tipo`, `reservaId`, `titulo`, `cuerpo`, `leida`, `creadaEn` |
 
 Estados de `reservas.estado`: `pendiente`, `confirmada`, `rechazada`, `rechazada_vencimiento`, `cancelada`, `completada` (RN-48).
+
+**Lo que se ajustó sobre la propuesta de Jonathan (07/10/2026):**
+
+- **ID del negocio = `uid` del dueño** (T10). Cada cuenta de negocio tiene un solo negocio y las reglas comprueban la propiedad sin leer otro documento.
+- **Campos obligatorios en dos niveles.** Al registrarse (MVP-02) el negocio se crea con `nombre` y `telefono`. Descripción, categoría, correo de contacto y dirección se exigen para `perfilCompleto` (RN-10, MVP-06).
+- **`visible`** = `activo && perfilCompleto && serviciosActivos > 0`. Solo los negocios visibles salen en la lista y la búsqueda (RN-11, MVP-13, MVP-14). "Acepta reservas" además pide `tieneHorario` y `aceptaReservas`.
+- **Una reserva vencida es `rechazada_vencimiento`**, no `rechazada` con motivo (RN-48, RN-58).
+- **Un servicio con reservas no se borra**, solo se desactiva (D6).
+- **Folio:** `SRV-` y 6 caracteres sin `0`, `O`, `1` ni `I` (por ejemplo `SRV-7KQ2MX`), único, generado en la transacción que crea la reserva.
+- **Catálogo inicial** con IDs `cabello-barba`, `estetica-facial-corporal`, `unas-pestanas-cejas`, `fitness` y `maquillaje-imagen`. La API lo carga al iniciar si no existe.
+- **Tipos de aviso**, con su destinatario:
+
+| Tipo | Para | Historia |
+|---|---|---|
+| `SOLICITUD_REGISTRADA`, `RESERVA_CONFIRMADA`, `RESERVA_RECHAZADA`, `RESERVA_VENCIDA`, `RESERVA_CANCELADA_NEGOCIO` | Cliente | MVP-25, MVP-26, MVP-28 |
+| `NUEVA_SOLICITUD`, `RESERVA_CANCELADA_CLIENTE` | Negocio | MVP-21, MVP-29 |
+
+**Índices compuestos** (`firestore.indexes.json`): reservas por negocio y fecha, por cliente y fecha, por negocio, estado y fecha, y pendientes vencidas (`estado`, `venceEn`); avisos por usuario y fecha (`uid`, `creadaEn`); y negocios visibles por nombre, por categoría y nombre, por palabra y por categoría y palabra. Se despliegan con `firebase deploy --only firestore` desde `Servia_BE`.

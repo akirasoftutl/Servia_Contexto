@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Actualizada el **miércoles 07/10/2026**: el PO ajustó el modelo de datos de Jonathan (`Servia_BE#27`). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
@@ -23,14 +23,14 @@ Antes se llamaban `Servio_UI` y `AkiraSoft_BE`; GitHub redirige los nombres viej
 
 ## Sprint 0 (05/10 – 10/10): trabajo técnico
 
-Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20` y `Servia_UI#3`; las demás, en *Ready*.
+Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20`, `Servia_UI#3`, `Servia_Contexto#4` y `Servia_Contexto#5`. `Servia_BE#19` tiene su PR abierto; las demás, en *Ready*.
 
 | Prioridad | Issue | Tarea | Responsable |
 |---|---|---|---|
 | P0 | `Servia_BE#20` | Crear el proyecto de Firebase — **Done**, PR #26 | ZavalaUriel |
 | P0 | `Servia_Contexto#5` | Elegir el sector y su catálogo de categorías (D7) — **Done**: Belleza y Bienestar Lifestyle, aprobado por el PO el 06/10/2026 | ZavalaUriel, Jonathan |
-| P0 | `Servia_Contexto#4` | Elegir al Scrum Master — **decidido el 05/10/2026: Jonathan** | ZavalaUriel, Jonathan |
-| P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore | Jonathan |
+| P0 | `Servia_Contexto#4` | Elegir al Scrum Master — **Done**: Jonathan, 05/10/2026 | ZavalaUriel, Jonathan |
+| P1 | `Servia_BE#19` | Diseñar el modelo de datos en Firestore — **PR #27 abierto**. Jonathan lo subió el 07/10; el PO lo ajustó ese mismo día (commit `c1bdae9`) y le dejó un comentario con los cambios. Falta que Jonathan lo revise y se fusione | Jonathan |
 | P1 | `Servia_BE#17` | Proyecto base de NestJS — **Done**, PR #25 | ZavalaUriel |
 | P1 | `Servia_UI#3` | Proyecto base de la PWA — **Done**, PR #12 | ZavalaUriel |
 | P1 | `Servia_Movil#1` | Proyecto base de Flutter | Jonathan |
@@ -99,6 +99,8 @@ Decidido por el PO el 04/10/2026 y asignado en GitHub el 05/10/2026, cuando los 
 
 ## Pendientes abiertos
 
-- Definir si el negocio elige una de las **5 categorías** o una de las **subcategorías** del catálogo (`docs/producto.md`). `docs/arquitectura.md` solo tiene `categorias/{id}` con `nombre` y `orden`. Afecta al modelo de datos (`Servia_BE#19`) y a MVP-06.
+- Definir si el negocio elige solo una de las **5 categorías** o también una **subcategoría** del catálogo (`docs/producto.md`). El modelo de `Servia_BE#27` ya tiene las 5 categorías; si se elige subcategoría, se agregan `subcategorias` a cada categoría y `subcategoriaId` al negocio. Afecta a MVP-06 y MVP-14.
+- Que Jonathan revise los ajustes al modelo de datos (`Servia_BE#27`) y se fusione. Si cambia algo, actualizar `docs/arquitectura.md`.
+- Probar `firestore.rules` con el emulador de Firebase antes de desplegarlas.
 - Llenar *Estimate* en el tablero en la planeación.
 - Copiar la clave VAPID al `.env` de `Servia_UI` cuando llegue el push web (MVP-29). Está en la consola de Firebase, en *Cloud Messaging → Certificados push web*.

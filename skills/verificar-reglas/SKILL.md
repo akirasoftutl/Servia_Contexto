@@ -1,6 +1,6 @@
 ---
 name: verificar-reglas
-description: Revisa código, un diff, un diseño, un modelo de datos o unos criterios de aceptación de Servia contra las reglas de negocio (RN-01 a RN-62) y las decisiones del Product Owner (D1 a D11, T1 a T9), y reporta qué regla se rompe, dónde y cómo corregirlo. Úsala cuando pregunten "¿esto cumple las reglas?", antes de abrir un PR que toque reservas, horarios o cuentas, o al refinar una historia.
+description: Revisa código, un diff, un diseño, un modelo de datos o unos criterios de aceptación de Servia contra las reglas de negocio (RN-01 a RN-62) y las decisiones del Product Owner (D1 a D11, T1 a T10), y reporta qué regla se rompe, dónde y cómo corregirlo. Úsala cuando pregunten "¿esto cumple las reglas?", antes de abrir un PR que toque reservas, horarios o cuentas, o al refinar una historia.
 ---
 
 # Verificar reglas de negocio
