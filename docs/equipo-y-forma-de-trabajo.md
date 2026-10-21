@@ -4,8 +4,8 @@
 
 | Integrante | GitHub | Rol |
 |---|---|---|
-| Jose Luis Uriel Zavala Zavala | `ZavalaUriel` | Product Owner/ Developer |
-| Jonathan Brandon Gomez Deanda | `IDGS-803-23001507` | Scrum Master/ Developer |
+| Jose Luis Uriel Zavala Zavala | `ZavalaUriel` | Product Owner/ Developer. QA de la app del cliente y API de las historias de la app |
+| Jonathan Brandon Gomez Deanda | `IDGS-803-23001507` | Scrum Master/ Developer. QA del panel y de la API; en la app del cliente solo la parte de la app |
 | Adrianna Michelle Galvan Rodriguez | `IDGS-803-23001358` | Developer |
 | Jose Osvaldo Muñoz Olivares | `Osvaldogms23` | Developer |
 
