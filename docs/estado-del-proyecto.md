@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Actualizada el **miércoles 07/10/2026**: el PO ajustó el modelo de datos de Jonathan (`Servia_BE#27`). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Actualizada el **miércoles 07/10/2026**: el PO ajustó el modelo de datos de Jonathan (`Servia_BE#27`). Actualizada el **miércoles 21/10/2026**: cierre del Sprint 1 y nuevo reparto de QA (T11). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
@@ -41,23 +41,27 @@ Registro: `Servia_Contexto#3`. Ya están en *Done* `Servia_BE#17`, `Servia_BE#20
 | P2 | `Servia_UI#4` | Integración continua del panel | ZavalaUriel |
 | P2 | `Servia_Movil#2` | Integración continua de la app | ZavalaUriel |
 
-## Sprint 1 (12/10 – 17/10): ya creado, en *Backlog*
+## Sprint 1 (12/10 – 17/10): cerrado el 21/10/2026
+
+Registro: `Servia_Contexto#33`. Terminó la API completa y la app del cliente; el panel quedó en revisión.
 
 | Historia | API (`Servia_BE`) | App del cliente (`Servia_Movil`) | Panel del negocio (`Servia_UI`) | QA |
 |---|---|---|---|---|
-| MVP-01 Registro de cliente | #21 (P0) | #4 (P1) | — | `Servia_Movil#6` |
-| MVP-02 Registro de negocio | #22 (P0) | — | #6 (P1) | `Servia_UI#9` |
-| MVP-03 Iniciar y cerrar sesión | #23 (P0) | #5 (P1) | #7 (P1) | `Servia_Movil#7`, `Servia_UI#10` |
-| MVP-06 Perfil del negocio | #24 (P1) | — | #8 (P1) | `Servia_UI#11` |
+| MVP-01 Registro de cliente | #21 **Done** | #4 **Done** | — | `Servia_Movil#6` **Done** |
+| MVP-02 Registro de negocio | #22 **Done** | — | #6 en revisión (PR #27) | `Servia_UI#9` abierta |
+| MVP-03 Iniciar y cerrar sesión | #23 **Done** | #5 **Done** | #7 en revisión (PR #28) | `Servia_Movil#7` **Done**, `Servia_UI#10` abierta |
+| MVP-06 Perfil del negocio | #24 **Done** | — | #8 en revisión (PR #29) | `Servia_UI#11` abierta |
 
-Todas las QA son P2.
+**No terminado:** `Servia_UI#6`, `#7` y `#8` (PR abiertos, CI en verde; se mergean en ese orden) y sus QA `Servia_UI#9`, `#10` y `#11`; pasan al Sprint 2. Del Sprint 0 sigue abierta `Servia_Movil#3` (wireframes de la app).
+
+**Reparto desde el 21/10/2026 (T11):** las QA del panel y de la API son de Jonathan (`Servia_UI#9`, `#10`, `#11`, `#16`, `#18`, `#20`, `#22`, `#24`, `#26` y `Servia_BE#38`); Uriel hace las de la app del cliente y la API de las historias de la app. Jonathan hace solo la parte de la app (Flutter) en `Servia_Movil`.
 
 | Responsable | Issues del Sprint 1 |
 |---|---|
 | Adrianna | `Servia_BE#23` y `Servia_UI#6`, `#7`, `#8` |
 | Osvaldo | `Servia_BE#21`, `#22` y `#24` |
-| Jonathan (también Scrum Master) | `Servia_Movil#4` y `#5` |
-| ZavalaUriel | Las 5 de QA: `Servia_Movil#6`, `#7` y `Servia_UI#9`, `#10`, `#11` |
+| Jonathan (también Scrum Master) | `Servia_Movil#4` y `#5`; QA del panel `Servia_UI#9`, `#10`, `#11` |
+| ZavalaUriel | `Servia_Movil#6` y `#7` (QA de la app, hechas) |
 
 ## Reparto de la API entre Adrianna y Osvaldo
 
