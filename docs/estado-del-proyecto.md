@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Actualizada el **miércoles 07/10/2026**: el PO ajustó el modelo de datos de Jonathan (`Servia_BE#27`). Actualizada el **miércoles 21/10/2026**: cierre del Sprint 1 y nuevo reparto de QA (T11). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
+Foto del **domingo 04/10/2026**, un día antes de empezar el Sprint 0 (asignaciones, proyectos base y Firebase actualizados el mismo día). Actualizada el **lunes 05/10/2026**: Adrianna y Osvaldo aceptaron la invitación y ya tienen sus issues asignadas, y Jonathan quedó como Scrum Master. Actualizada el **miércoles 07/10/2026**: el PO ajustó el modelo de datos de Jonathan (`Servia_BE#27`). Actualizada el **miércoles 21/10/2026**: cierre del Sprint 1 y nuevo reparto de QA (T11). Actualizada el **viernes 30/10/2026**: plan del Sprint 4 (T12). Sirve para que un agente o alguien nuevo sepa qué existe sin recorrer GitHub. Para el estado en vivo, consulta el tablero (`docs/tablero.md`). Actualiza este archivo en cada cierre de sprint con la skill `actualizar-contexto`.
 
 ## Organización y repos
 
@@ -62,6 +62,19 @@ Registro: `Servia_Contexto#33`. Terminó la API completa y la app del cliente; e
 | Osvaldo | `Servia_BE#21`, `#22` y `#24` |
 | Jonathan (también Scrum Master) | `Servia_Movil#4` y `#5`; QA del panel `Servia_UI#9`, `#10`, `#11` |
 | ZavalaUriel | `Servia_Movil#6` y `#7` (QA de la app, hechas) |
+
+## Sprint 4 (02/11 – 07/11): plan
+
+Incluye lo que se arrastró de los Sprints 2 y 3 y la API de MVP-17 y de MVP-22. Épicas nuevas: `Servia_Contexto#36` (E5, reservas del cliente) y `Servia_Contexto#37` (E6, gestión de reservas del negocio).
+
+| Responsable | Construcción | QA |
+|---|---|---|
+| Jonathan | `Servia_Movil#12` y `#14` (app de MVP-13 y 14), `Servia_UI#21` (panel del horario) | `Servia_UI#11` |
+| ZavalaUriel | `Servia_BE#35` (API del horario), `Servia_Movil#16` y `#18` (app de MVP-15 y 16) | `Servia_Movil#13`, `#15`, `#17`, `#19`; `Servia_UI#16`, `#18`, `#20`, `#22`, `#24`, `#26` |
+| Osvaldo | `Servia_BE#34` (rebasar el PR #41), `#36` y `#37` (API de MVP-11 y 12), `#38` (pruebas con emulador), `Servia_BE#52` (API de MVP-17), `Servia_BE#54` (API de MVP-22) | — |
+| Adrianna | `Servia_UI#15`, `#17`, `#19`, `#23`, `#25` (panel de MVP-07 a 09, 11 y 12) | — |
+
+**Pasa al Sprint 5:** MVP-18 completo (`Servia_BE#53`, `Servia_Movil#26`, `Servia_Movil#27`), la app y la QA de MVP-17 (`Servia_Movil#24`, `#25`) y el panel y la QA de MVP-22 (`Servia_UI#38`, `#39`). El Sprint 5 ya traía MVP-19, 20, 23, 24 y 25; es probable que parte se recorra al Sprint 6.
 
 ## Reparto de la API entre Adrianna y Osvaldo
 
