@@ -509,7 +509,7 @@ Ninguna historia se borra: estas regresan al backlog para después del MVP.
 | HU-C11 | Foto de perfil del cliente | Prioridad Baja. Requiere guardar archivos. |
 | HU-C14 | Eliminar cuenta | Prioridad Baja. Antes hay que definir qué pasa con las reservas y el historial. |
 | HU-C21, HU-C26 | Ordenar resultados y negocios destacados | Prioridad Baja. |
-| HU-C32, HU-N16, HU-N27 | Imágenes del negocio y de los servicios | Prioridad Baja. Requiere guardar archivos. |
+| HU-C32, HU-N16, HU-N27 | Imágenes del negocio y de los servicios | Prioridad Baja. Requiere guardar archivos. HU-C32 y HU-N16 (imágenes del negocio) ya tienen plan en T13 (Supabase Storage, P2); HU-N27 (servicios) no. |
 | HU-C35 | Condiciones de un servicio | Depende de las políticas configurables (HU-N105 a HU-N107). |
 | HU-C36, HU-C85 a HU-C90, HU-N79 a HU-N83 | Calificaciones y reseñas | Prioridad Baja. No se necesita para reservar. |
 | HU-C71 a HU-C74, HU-N69 | Modificar una reserva y avisar de la modificación | Media/Baja. En el MVP se cancela y se pide otra reserva. |
