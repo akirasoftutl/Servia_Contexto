@@ -84,6 +84,20 @@ Para agregar una pantalla: crear la página en `src/paginas`, agregarla a `rutas
 
 Todavía sin proyecto base (`Servia_Movil#1`). La app Android ya está registrada en Firebase con el paquete `com.akirasoft.servia`: al crear el proyecto se conecta con `flutterfire configure --project=servia-akirasoft --platforms=android`, eligiendo esa app en lugar de crear otra.
 
+### Después del MVP (T13)
+
+Dos mejoras fuera de las 29 historias (P2, Backlog), ya decididas en T13. Ninguna cambia D8 (sin mapa) ni T3 (la API es la única que escribe).
+
+| Tema | Cómo queda |
+|---|---|
+| Autocompletado del domicilio | `GET /lugares/autocompletar` en `Servia_BE` llama a Google Places API (New) con la variable `GOOGLE_PLACES_API_KEY` (solo en el servidor, restringida a esa API). El panel solo habla con la API. La dirección se guarda como texto |
+| Almacenamiento de fotos | **Supabase Storage**, bucket público (por ejemplo `fotos-negocios`). Firebase Storage no se usa. Variables de la API: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secreta, solo en el servidor) y `SUPABASE_STORAGE_BUCKET`. Sin ellas la API arranca y solo las rutas de fotos responden 503. Los valores nunca van en un repo |
+| Ruta de los archivos | `negocios/{uid}/{fotoId}.{ext}` con `ext` = `jpg`, `png` o `webp` |
+| Campo `fotos` del negocio | `{ portada: { id, url } \| null, galeria: [{ id, url }] }`; la galería admite 5 como máximo. Se guarda la URL pública, nunca la ruta interna |
+| Endpoints | `POST /negocios/mio/fotos` (portada o galería) y `DELETE /negocios/mio/fotos/{fotoId}`, solo para el negocio dueño; las fotos viajan en `GET /negocios/{id}` y `GET /negocios/mio` |
+
+Guía de configuración de Supabase: `docs/supabase.md` en `Servia_BE`.
+
 ## Modelo de datos
 
 Definido en `Servia_BE#19` y ajustado por el PO el 07/10/2026 en el PR `Servia_BE#27` (en revisión de Jonathan). El detalle completo (tipos, ejemplos, consultas, índices y reglas de seguridad) está en `Servia_BE/docs/modelo-de-datos.md`, junto con `firestore.rules`, `firestore.indexes.json` y `firebase.json`. Si cambia, se actualiza allá y aquí.
