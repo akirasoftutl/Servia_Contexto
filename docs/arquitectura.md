@@ -98,6 +98,19 @@ Dos mejoras fuera de las 29 historias (P2, Backlog), ya decididas en T13. Ningun
 
 Guía de configuración de Supabase: `docs/supabase.md` en `Servia_BE`.
 
+### Módulos nuevos del panel (T14)
+
+Cuatro módulos fuera de las 29 historias (P2, Sprint 7, épica E8). No agregan colecciones ni campos: todo se calcula con las reservas y los servicios del negocio del token (RN-46).
+
+| Módulo | API (`Servia_BE`) | Panel (`Servia_UI`) |
+|---|---|---|
+| Resumen de actividad | `GET /negocios/mio/resumen`: pendientes, hoy, próximos 7 días, servicios publicados, clientes atendidos y las 5 próximas citas | `/resumen`, nueva primera pantalla |
+| Vista previa del perfil | Ninguna nueva: usa `GET /negocios/{id}` | `/mi-perfil/vista-previa` |
+| Clientes e historial | `GET /negocios/mio/clientes` (búsqueda por nombre y cursor) y `GET /negocios/mio/clientes/{clienteUid}/reservas` | `/clientes` y `/clientes/:clienteUid` |
+| Estadísticas | `GET /negocios/mio/estadisticas?desde=&hasta=` (máximo 366 días; por omisión, 30) | `/estadisticas` |
+
+Todas son solo para cuentas de negocio (`@SoloNegocio()`). Las fechas y «hoy» se calculan en `America/Mexico_City`. «Clientes atendidos» cuenta clientes con reservas Completadas (RN-51).
+
 ## Modelo de datos
 
 Definido en `Servia_BE#19` y ajustado por el PO el 07/10/2026 en el PR `Servia_BE#27` (en revisión de Jonathan). El detalle completo (tipos, ejemplos, consultas, índices y reglas de seguridad) está en `Servia_BE/docs/modelo-de-datos.md`, junto con `firestore.rules`, `firestore.indexes.json` y `firebase.json`. Si cambia, se actualiza allá y aquí.

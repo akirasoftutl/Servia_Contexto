@@ -520,14 +520,14 @@ Ninguna historia se borra: estas regresan al backlog para después del MVP.
 | HU-C114 a HU-C117, HU-N115 a HU-N118 | Soporte | Prioridad Baja. |
 | HU-C118 a HU-C120 | Reportes de negocios, reseñas o reservas | Prioridad Baja. Requieren un rol de administrador que no existe. |
 | HU-N08 | Activar o desactivar la cuenta del negocio | Prioridad Baja. MVP-12 cubre pausar las reservas. |
-| HU-N18 | Vista previa del perfil como lo ve el cliente | Prioridad Baja. |
+| HU-N18 | Vista previa del perfil como lo ve el cliente | Prioridad Baja. Ya tiene plan en T14. |
 | HU-N28, HU-N31 a HU-N34 | Categorías de servicio | En el MVP la categoría es del negocio y sale de un catálogo (D7). |
 | HU-N40 | Horarios distintos por servicio | Choca con RN-26 y complica el cálculo de disponibilidad (D3). Es la única historia Alta que queda fuera. |
-| HU-N62, HU-N64 | Lista de clientes e historial por cliente | Media/Baja. Los datos del cliente se ven en cada reserva (MVP-23). |
-| HU-N73, HU-N74, HU-N76 a HU-N78 | Panel con resumen de actividad | Media/Baja. MVP-22 ya muestra las pendientes y las próximas. |
+| HU-N62, HU-N64 | Lista de clientes e historial por cliente | Media/Baja. Los datos del cliente se ven en cada reserva (MVP-23). Ya tiene plan en T14. |
+| HU-N73, HU-N74, HU-N76 a HU-N78 | Panel con resumen de actividad | Media/Baja. MVP-22 ya muestra las pendientes y las próximas. Ya tiene plan en T14. |
 | HU-N105 a HU-N107 | Políticas de cancelación y anticipación configurables | Media. En el MVP las reglas son fijas (D4). |
 | HU-N109 | Preferencias de notificaciones | Prioridad Baja. |
-| HU-N110 a HU-N114 | Estadísticas | Prioridad Baja. |
+| HU-N110 a HU-N114 | Estadísticas | Prioridad Baja. Ya tiene plan en T14. |
 
 Las épicas de **Pagos** (N13, C14) y **Promociones** (N12, C16) del backlog no tienen historias en el Excel y también quedan fuera del MVP.
 
