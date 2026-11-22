@@ -20,7 +20,7 @@ Si trabajas desde otro repo, este repo suele estar clonado al lado, en `../Servi
 | Qué se construye y para quién | `docs/producto.md` |
 | Historias del MVP con criterios de aceptación, puntos, app y plan de sprints | `docs/mvp.md` |
 | Reglas de negocio (RN-01 a RN-62) y ciclo de vida de una reserva | `docs/reglas-de-negocio.md` |
-| Decisiones del PO (D1 a D11, T1 a T17) y pendientes | `docs/decisiones.md` |
+| Decisiones del PO (D1 a D11, T1 a T18) y pendientes | `docs/decisiones.md` |
 | Stack, flujo entre piezas, el proyecto de Firebase, lo ya implementado en cada repo (cómo agregar un endpoint o una pantalla) y modelo de datos | `docs/arquitectura.md` |
 | Equipo, repos, sprints y convenciones de Git | `docs/equipo-y-forma-de-trabajo.md` |
 | Paso a paso para trabajar una issue: fetch, rama, commits, PR | `docs/flujo-de-trabajo-git.md` |
