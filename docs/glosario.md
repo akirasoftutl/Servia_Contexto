@@ -20,6 +20,9 @@ Usen estos términos en issues, código y pantallas para que todos hablen igual.
 | Pausar reservas | El negocio deja de recibir reservas nuevas temporalmente; su perfil sigue visible. | `aceptaReservas` |
 | Aviso | Notificación dentro de la app; también llega como push si el usuario dio permiso. | `notificacion` |
 | Categoría | Clasificación del negocio dentro del sector, tomada del catálogo (D7). | `categoriaId` |
+| Categoría de servicio | Clasificación opcional de un servicio, del catálogo de su categoría de negocio o personalizada (hasta 40 caracteres), nunca las dos (T19). No se copia a la reserva. | `categorias-servicio` |
+| Reprogramar | El cliente cambia la fecha u hora de una reserva Pendiente o Confirmada (hasta 24 h antes). Queda Pendiente, sin alargar el plazo de vencimiento (T18, T19). | `RESERVA_REPROGRAMADA` |
+| Cliente eliminado | Nombre que ve el negocio en las reservas pasadas de un cliente que borró su cuenta (T19). | — |
 
 ## Estados de una reserva
 

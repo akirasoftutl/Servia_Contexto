@@ -50,6 +50,8 @@ Sector: **Belleza y Bienestar Lifestyle** (D7, aprobado por el PO el 06/10/2026)
 
 Las tiendas que solo venden productos (maquillaje, cosmética, suministros para salones) quedan fuera: no tienen servicios que reservar.
 
+**Categoría de cada servicio (después del MVP, T18 y T19).** Aparte de la categoría del negocio (D7), cada servicio puede llevar una categoría propia. El PO aprobó el 24/11/2026 un catálogo de arranque de 21 categorías en 5 grupos, uno por cada categoría del negocio de arriba. La lista completa vive en `Servia_BE` (`src/negocios/categorias-servicio.util.ts`) y en la base de datos, donde se puede editar. Detalle de las reglas en `docs/arquitectura.md`.
+
 ## Quién usa qué
 
 | Usuario | App | Qué hace en el MVP |

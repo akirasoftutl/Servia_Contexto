@@ -98,6 +98,20 @@ Dos mejoras fuera de las 29 historias (P2, Backlog), ya decididas en T13. Ningun
 
 Guía de configuración de Supabase: `docs/supabase.md` en `Servia_BE`.
 
+### Reglas confirmadas de los módulos de T17 y T18 (T19)
+
+Fuera de las 29 historias (P2). Las cifras las confirmó el PO el 24/11/2026 (T19); la decisión completa está en `docs/decisiones.md`. Todo se escribe solo desde la API (T3).
+
+| Módulo | Regla técnica |
+|---|---|
+| Reprogramar una reserva | Pendiente: `venceEn = min(venceEn original, nuevo inicio)`. Confirmada → Pendiente: `venceEn = min(ahora + 2 h, nuevo inicio)`. Aviso `RESERVA_REPROGRAMADA` al negocio: el push respeta la preferencia `nuevaSolicitud` (T15) y la bandeja se crea siempre (D9) |
+| Eliminar la cuenta del cliente | Solo sin reservas activas (Pendiente o Confirmada futura; una Pendiente vencida no cuenta). Se conservan las reservas pasadas (el negocio ve «Cliente eliminado»); `reportes` y `reservas.observaciones` no se tocan. Si Authentication falla, **503** sin borrar nada; la limpieza posterior es de mejor esfuerzo. Crear una reserva con una cuenta en eliminación o sin perfil responde **403** |
+| Favoritos | Hasta 100 de negocios y 100 de servicios por cliente, contados por separado |
+| Imágenes de servicio | Hasta 3 por servicio, 5 MB, JPEG, PNG o WebP, en Supabase como T13. Un servicio inactivo admite imágenes; no hay portada ni reordenar |
+| Foto de perfil del cliente | Una por cliente, 5 MB, JPEG, PNG o WebP; se puede quitar |
+| Categorías por servicio | Catálogo en la base (editable), 21 categorías iniciales en 5 grupos (`CATEGORIAS_SERVICIO_INICIALES` en `Servia_BE`, `src/negocios/categorias-servicio.util.ts`). Cada servicio tiene una categoría del catálogo **o** una personalizada de hasta 40 caracteres, nunca las dos. No se copia a `reservas.servicio` |
+| Recordatorio de la cita | Un solo aviso unas 2 horas antes, solo reservas Confirmadas, respetando las preferencias de notificaciones (T15); `Servia_BE#112` |
+
 ### Módulos nuevos del panel (T14)
 
 Cuatro módulos fuera de las 29 historias (P2, Sprint 7, épica E8). No agregan colecciones ni campos: todo se calcula con las reservas y los servicios del negocio del token (RN-46).
