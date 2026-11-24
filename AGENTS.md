@@ -20,7 +20,7 @@ Si trabajas desde otro repo, este repo suele estar clonado al lado, en `../Servi
 | Qué se construye y para quién | `docs/producto.md` |
 | Historias del MVP con criterios de aceptación, puntos, app y plan de sprints | `docs/mvp.md` |
 | Reglas de negocio (RN-01 a RN-62) y ciclo de vida de una reserva | `docs/reglas-de-negocio.md` |
-| Decisiones del PO (D1 a D11, T1 a T18) y pendientes | `docs/decisiones.md` |
+| Decisiones del PO (D1 a D11, T1 a T19) y pendientes | `docs/decisiones.md` |
 | Stack, flujo entre piezas, el proyecto de Firebase, lo ya implementado en cada repo (cómo agregar un endpoint o una pantalla) y modelo de datos | `docs/arquitectura.md` |
 | Equipo, repos, sprints y convenciones de Git | `docs/equipo-y-forma-de-trabajo.md` |
 | Paso a paso para trabajar una issue: fetch, rama, commits, PR | `docs/flujo-de-trabajo-git.md` |
@@ -46,5 +46,6 @@ Si trabajas desde otro repo, este repo suele estar clonado al lado, en `../Servi
 - **Doble reserva:** crear o confirmar una reserva siempre en una transacción que verifique que no hay traslape (RN-30, RN-40, RN-61).
 - **Una Pendiente ya ocupa el horario** (RN-41). Se libera al rechazarse, vencer o cancelarse.
 - **Vencimiento:** `venceEn = min(creadaEn + 2 h, inicio)`. Una Pendiente vencida no se acepta aunque la tarea programada no haya corrido (RN-57 a RN-59).
+- **Reprogramar (T18, T19):** la reserva queda Pendiente (única vía de Confirmada a Pendiente) y no se alarga el plazo: Pendiente `min(venceEn original, nuevo inicio)`, Confirmada `min(ahora + 2 h, nuevo inicio)`.
 - **Cancelación del cliente:** una Confirmada solo hasta 24 horas antes de la cita; una Pendiente en cualquier momento antes de la cita (RN-49, RN-50).
 - **Tipo de cuenta:** la app Flutter solo acepta clientes y la PWA solo negocios (RN-09).

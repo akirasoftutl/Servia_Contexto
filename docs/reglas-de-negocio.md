@@ -103,7 +103,7 @@ Cuando una historia, una tarea o el código citen una regla, usen estos IDs. Si 
 
 ## Ciclo de vida de una reserva
 
-Resume RN-41, RN-43, RN-47 a RN-62 y las decisiones D1, D2, D4 y D5.
+Resume RN-41, RN-43, RN-47 a RN-62 y las decisiones D1, D2, D4 y D5, más la reprogramación de T18 y T19 (fuera de las 29 historias).
 
 ```mermaid
 stateDiagram-v2
@@ -112,6 +112,8 @@ stateDiagram-v2
     Pendiente --> Rechazada: el negocio rechaza (con motivo)
     Pendiente --> RechazadaPorVencimiento: pasan 2 h o llega la hora de la cita
     Pendiente --> Cancelada: el cliente la retira antes de la cita
+    Confirmada --> Pendiente: el cliente la reprograma (hasta 24 h antes; solo por reprogramación)
+    Pendiente --> Pendiente: el cliente la reprograma (el plazo no se alarga)
     Confirmada --> Cancelada: cliente (hasta 24 h antes) o negocio (antes de la cita, con motivo)
     Confirmada --> Completada: el negocio la marca después de la hora de inicio
     Rechazada --> [*]
@@ -122,4 +124,5 @@ stateDiagram-v2
 
 - Los estados finales (Rechazada, Rechazada por vencimiento, Cancelada y Completada) nunca regresan a Confirmada (RN-52, RN-53, RN-59) y una Completada no se modifica (RN-54).
 - Pendiente y Confirmada ocupan el horario del negocio. Los demás estados lo liberan (RN-41, decisión D2).
+- **Reprogramar (T18, T19):** es la única forma de pasar de Confirmada a Pendiente. El cliente reprograma una Pendiente antes de la cita o una Confirmada hasta 24 horas antes (mismo límite de RN-50). La reserva queda Pendiente (RN-43, RN-55) y el negocio la acepta o la rechaza como cualquier solicitud (RN-56). Libera el horario anterior y ocupa el nuevo (RN-41), verificado en transacción (RN-40). El plazo de respuesta (RN-57) no se alarga: una Pendiente conserva `venceEn = min(venceEn original, nuevo inicio)` y una Confirmada que vuelve a Pendiente recibe `venceEn = min(ahora + 2 h, nuevo inicio)`. Una Completada no se reprograma (RN-54) y las demás no vuelven a Confirmada (RN-52, RN-53, RN-59).
 - El negocio atiende una reserva a la vez: dos reservas activas no se pueden traslapar (RN-30, decisión D3).
